@@ -40,7 +40,7 @@ describe("registerSubscriber", () => {
     const result = await submit({ db });
 
     expect(result).toEqual({ status: 200, body: { ok: true } });
-    expect(db.insertSubscriber).toHaveBeenCalledWith("user@example.com");
+    expect(db.insertSubscriber).toHaveBeenCalledWith("user@example.com", null);
   });
 
   it("returns 503 and does not touch the database when disabled", async () => {
@@ -185,5 +185,63 @@ describe("registerSubscriber", () => {
     expect(JSON.stringify(consoleError.mock.calls)).not.toContain(
       "connection refused",
     );
+  });
+
+  it("ignores attribution fields entirely while collection is disabled", async () => {
+    const db = makeDb();
+    const result = await submit(
+      { db, attributionEnabled: false },
+      {
+        email: "user@example.com",
+        consent: true,
+        utm_source: "newsletter",
+        utm_medium: "email",
+        utm_campaign: "launch",
+        utm_content: "hero",
+      },
+    );
+
+    expect(result.status).toBe(200);
+    expect(db.insertSubscriber).toHaveBeenCalledWith("user@example.com", null);
+  });
+
+  it("stores approved attribution when collection is enabled", async () => {
+    const db = makeDb();
+    const result = await submit(
+      { db, attributionEnabled: true },
+      {
+        email: "user@example.com",
+        consent: true,
+        utm_source: "Newsletter",
+        utm_medium: " EMAIL ",
+        utm_campaign: "prelaunch",
+        utm_content: "hero",
+      },
+    );
+
+    expect(result.status).toBe(200);
+    expect(db.insertSubscriber).toHaveBeenCalledWith("user@example.com", {
+      utm_source: "newsletter",
+      utm_medium: "email",
+      utm_campaign: "prelaunch",
+      utm_content: "hero",
+    });
+  });
+
+  it("discards malformed or unapproved attribution without blocking signup", async () => {
+    const db = makeDb();
+    const result = await submit(
+      { db, attributionEnabled: true },
+      {
+        email: "user@example.com",
+        consent: true,
+        utm_source: { bad: true },
+        utm_medium: "carrier-pigeon",
+        utm_campaign: "x".repeat(65),
+      },
+    );
+
+    expect(result).toEqual({ status: 200, body: { ok: true } });
+    expect(db.insertSubscriber).toHaveBeenCalledWith("user@example.com", null);
   });
 });

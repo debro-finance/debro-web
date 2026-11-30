@@ -1,5 +1,11 @@
 import { z } from "zod";
 
+import {
+  parseAttribution,
+  type Attribution,
+  type AttributionParseOptions,
+} from "@/lib/waitlist/attribution";
+
 export const MAX_WAITLIST_BODY_BYTES = 4 * 1024;
 
 /**
@@ -18,6 +24,11 @@ export const waitlistEmailSchema = z
 export type WaitlistPayload = {
   email: string;
   consent: true;
+  attribution: Attribution | null;
+};
+
+export type ParseWaitlistOptions = {
+  attributionEnabled?: boolean;
 };
 
 export type ParseResult =
@@ -28,7 +39,10 @@ export type ParseResult =
       error: "invalid_request" | "invalid_email" | "consent_required";
     };
 
-export function parseWaitlistPayload(rawBody: string): ParseResult {
+export function parseWaitlistPayload(
+  rawBody: string,
+  options: ParseWaitlistOptions = {},
+): ParseResult {
   let data: unknown;
 
   try {
@@ -56,10 +70,20 @@ export function parseWaitlistPayload(rawBody: string): ParseResult {
     return { ok: false, error: "consent_required" };
   }
 
+  // Optional marketing metadata is best-effort: invalid or unapproved values
+  // are discarded and never prevent a valid registration.
+  const attribution = parseAttribution(record, {
+    enabled: options.attributionEnabled === true,
+  } satisfies AttributionParseOptions);
+
   return {
     ok: true,
     honeypot: false,
-    payload: { email: emailResult.data, consent: true },
+    payload: {
+      email: emailResult.data,
+      consent: true,
+      attribution,
+    },
   };
 }
 

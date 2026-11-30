@@ -17,7 +17,7 @@ Implemented:
 - Favicon from the official navy icon and a 180×180 apple icon.
 - `lang="en"`, responsive viewport, theme color and semantic heading hierarchy.
 - JSON-LD `Organization` and `WebSite` with only name, URL, logo, language and description. No address, social profiles, ratings or offers.
-- The owner-provided Waitlist Privacy notice is implemented at `/waitlist-privacy` and linked from the waitlist form and footer. Its page metadata has a dedicated title, description and canonical path. This does not imply formal legal approval; responsible-entity/contact, provider/analytics disclosures, legal review and deletion/backup operations remain owner requirements. See `docs/PRIVACY-DRAFT.md`.
+- The owner-provided Waitlist Privacy notice is implemented at `/waitlist-privacy` and linked from the waitlist form and footer. Its page metadata has a dedicated title, description and canonical path. The confirmed contact `privacy@debro.finance` is preserved; see `AGENTS.md`. This does not imply formal legal approval; responsible-entity, provider/analytics disclosures, legal review and deletion/backup operations remain owner requirements. See `docs/PRIVACY-DRAFT.md`.
 
 ## Technical quality
 - All landing content is server-rendered and crawlable; interactive islands are the mobile menu and form only.
@@ -25,6 +25,12 @@ Implemented:
 - No external image, font or analytics dependencies beyond the owner-connected Vercel integration.
 - Automated checks in `tests/unit/seo.test.ts` cover metadata copy, canonical origin, robots/sitemap behavior, structured data and indexing gates. `tests/unit/content.test.ts` guards the investing-first hierarchy and keeps wallet/Solana detail in the FAQ.
 - Live checks (dev/preview vs approved Production) are recorded in `docs/QA.md`.
+
+## Vercel Analytics
+- The existing `@vercel/analytics/next` integration remains mounted in `src/app/layout.tsx`.
+- The current Vercel team is on Hobby. Do not enable paid features, upgrade plans, introduce another analytics provider, or depend on custom events.
+- Future custom conversion events, if approved later, should be implemented without changing the public waitlist response contract. The conversion source should be the server-confirmed new registration outcome (inserted record), not client-side form submission alone. Any event payload must remain aggregate-safe and must not include email, raw IP, referrer URL, or personal information.
+- Preserve the generic public waitlist response and anti-enumeration protections. Do not add client-observable signals that distinguish new vs duplicate registrations.
 
 ## Measured results
 See `docs/QA.md` for the exact Lighthouse run, environment, scores and Core Web Vitals lab values. Targets remain aspirations, not ranking guarantees:

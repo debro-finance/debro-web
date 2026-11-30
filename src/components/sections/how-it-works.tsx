@@ -28,7 +28,7 @@ export function HowItWorks() {
           return (
             <li
               key={step.number}
-              className="border-t border-line/70 bg-white first:border-t-0"
+              className="border-t border-line bg-surface first:border-t-0"
             >
               <Container className="grid min-h-[100svh] items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-20">
                 <div className={`${reverse ? "lg:order-2" : ""} relative`}>
@@ -39,7 +39,7 @@ export function HowItWorks() {
                     {step.number}
                   </span>
                   <div className="-mt-2 sm:-mt-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+                    <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
                       {step.title}
                     </p>
                     <h3 className="mt-4 max-w-xl text-balance text-[clamp(2.75rem,5.2vw,4.5rem)] font-semibold leading-[1.02] tracking-[-0.045em] text-ink">

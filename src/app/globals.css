@@ -4,28 +4,50 @@
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
-  /* Approved brand color. */
+  /*
+   * Semantic palette adapted from the approved DeBro App Design System.
+   * Values are centralized here; components consume the generated utilities.
+   */
+  --color-background: #f0f0f2;
+  --color-surface: #fafafa;
+  --color-surface-secondary: #e6e7eb;
+
+  /* Institutional brand and action emphasis. */
   --color-navy: #141b3d;
-  --color-navy-deep: #0b1029;
-  --color-navy-soft: #202a58;
+  --color-navy-soft: #1e274f;
+  --color-navy-deep: #101632;
 
-  /* Interface tokens (implementation palette, not additional brand colors). */
-  --color-ink: #111528;
-  --color-muted: #5b6277;
-  --color-muted-strong: #454b5e;
-  --color-line: #e4e6ec;
-  --color-line-strong: #d4d8e2;
-  --color-surface: #f7f8fa;
-  --color-surface-alt: #eef0f5;
-  --color-accent: #2f55d4;
-  --color-accent-soft: #eef1fd;
-  --color-success: #0b6b4f;
-  --color-danger: #a4262c;
+  /* Neutral text and structure. */
+  --color-ink: #202124;
+  --color-muted: #65676f;
+  --color-muted-strong: #4a4c55;
+  --color-line: #dddfe4;
+  --color-line-strong: #767981;
 
-  --shadow-card: 0 1px 2px rgb(16 20 40 / 0.04),
-    0 16px 40px -24px rgb(16 20 40 / 0.18);
-  --shadow-float: 0 2px 4px rgb(16 20 40 / 0.06),
-    0 32px 64px -32px rgb(16 20 40 / 0.28);
+  /* Interaction states. */
+  --color-focus: #315fbd;
+  --color-accent: #315fbd;
+  --color-hover: #ececef;
+  --color-active: #e2e3e7;
+  --color-control-hover: #dbdde2;
+  --color-disabled-bg: #e6e7eb;
+  --color-disabled-fg: #6c6e76;
+
+  /* Status. */
+  --color-success: #32674d;
+  --color-success-surface: #d8ebe0;
+  --color-error: #a33f49;
+  --color-error-surface: #f2dfe1;
+
+  /* Illustrative data visualisation. */
+  --color-chart-neutral: #cbd0dc;
+
+  --radius-input: 0.625rem;
+  --radius-panel: 0.75rem;
+  --radius-editorial: 1.25rem;
+
+  --shadow-card: 0 1px 2px rgb(20 27 61 / 0.04),
+    0 12px 32px -24px rgb(20 27 61 / 0.16);
 }
 
 @layer base {
@@ -33,11 +55,11 @@
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
-    background-color: #ffffff;
+    background-color: var(--color-background);
   }
 
   body {
-    background-color: #ffffff;
+    background-color: var(--color-background);
     color: var(--color-ink);
     font-family: var(--font-sans);
     text-rendering: optimizeLegibility;
@@ -51,7 +73,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-focus);
     outline-offset: 2px;
   }
 

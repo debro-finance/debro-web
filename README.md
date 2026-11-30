@@ -125,6 +125,7 @@ docs/                 Product, design, architecture, waitlist, SEO and QA docs
 
 - [Product & scope](docs/PRODUCT.md)
 - [Branding](docs/BRANDING.md)
+- [Design System](docs/DESIGN-SYSTEM.md)
 - [UX/UI](docs/DESIGN.md)
 - [Architecture & deployment](docs/ARCHITECTURE.md)
 - [Waitlist & privacy](docs/WAITLIST.md)

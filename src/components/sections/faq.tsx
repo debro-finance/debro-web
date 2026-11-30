@@ -5,7 +5,7 @@ import { WAITLIST_HREF } from "@/lib/site";
 
 export function Faq() {
   return (
-    <Section id="faq" labelledBy="faq-title" className="bg-white">
+    <Section id="faq" labelledBy="faq-title" className="bg-surface">
       <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
         <div className="lg:sticky lg:top-28 lg:self-start">
           <SectionHeading
@@ -16,7 +16,7 @@ export function Faq() {
           />
           <a
             href={WAITLIST_HREF}
-            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-accent transition-colors hover:text-navy"
+            className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy transition-colors hover:text-muted-strong"
           >
             Join the waitlist
             <ArrowRightIcon className="h-4 w-4" />
@@ -30,7 +30,7 @@ export function Faq() {
               name="debro-faq"
               className="group border-b border-line"
             >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-base font-medium text-ink transition-colors hover:text-accent sm:text-lg">
+              <summary className="flex cursor-pointer list-none items-start justify-between gap-6 py-5 text-left text-base font-medium text-ink transition-colors hover:text-navy sm:text-lg">
                 <span>{item.question}</span>
                 <span
                   aria-hidden="true"

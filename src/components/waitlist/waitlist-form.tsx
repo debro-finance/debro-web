@@ -1,7 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { buttonClasses } from "@/components/ui/button";
+import { inputClasses } from "@/components/ui/field";
 import { CheckIcon, SpinnerIcon } from "@/components/ui/icons";
+import { ATTRIBUTION_FIELDS } from "@/lib/waitlist/attribution";
+
+/**
+ * Reads only the four approved UTM parameters from the current URL at submit
+ * time. Nothing is stored client-side: no cookies, localStorage, sessionStorage
+ * or visitor identifiers are created. Server validation decides whether each
+ * value is approved and whether attribution collection is enabled.
+ */
+function readAttributionFromLocation(): Record<string, string> {
+  const values: Record<string, string> = {};
+  if (typeof window === "undefined") {
+    return values;
+  }
+
+  const params = new URLSearchParams(window.location.search);
+  for (const field of ATTRIBUTION_FIELDS) {
+    const value = params.get(field);
+    if (value) {
+      values[field] = value;
+    }
+  }
+
+  return values;
+}
 
 type Status =
   | { kind: "idle" }
@@ -83,7 +109,12 @@ export function WaitlistForm({
       const response = await fetch("/api/waitlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, consent, company }),
+        body: JSON.stringify({
+          email,
+          consent,
+          company,
+          ...readAttributionFromLocation(),
+        }),
       });
 
       const payload = (await response.json().catch(() => null)) as {
@@ -123,9 +154,9 @@ export function WaitlistForm({
     return (
       <div
         role="status"
-        className="flex h-full min-h-72 flex-col items-start justify-center rounded border border-line bg-surface p-7"
+        className="flex h-full min-h-72 flex-col items-start justify-center rounded-panel border border-line bg-surface-secondary p-7"
       >
-        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-success/10 text-success">
+        <div className="flex h-11 w-11 items-center justify-center rounded-full bg-success-surface text-success">
           <CheckIcon className="h-5 w-5" />
         </div>
         <h3
@@ -151,7 +182,7 @@ export function WaitlistForm({
         {loading ? "Submitting your waitlist signup." : ""}
       </p>
       {!enabled ? (
-        <p className="rounded border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted-strong">
+        <p className="rounded-panel border border-line bg-surface-secondary px-4 py-3 text-sm leading-relaxed text-muted-strong">
           Waitlist registration is currently unavailable. Please check back for updates.
         </p>
       ) : null}
@@ -173,7 +204,10 @@ export function WaitlistForm({
           aria-invalid={error?.field === "email" ? true : undefined}
           aria-describedby={describedBy}
           placeholder="you@example.com"
-          className="mt-2 block h-12 w-full rounded border border-line-strong bg-white px-4 text-base text-ink transition-colors placeholder:text-muted hover:border-navy/25 focus:border-accent focus:outline-none focus:ring-4 focus:ring-accent/10 disabled:cursor-not-allowed disabled:bg-surface disabled:text-muted"
+          className={inputClasses({
+            invalid: error?.field === "email",
+            className: "mt-2",
+          })}
         />
       </div>
 
@@ -208,7 +242,7 @@ export function WaitlistForm({
         <p
           id={errorId}
           role="alert"
-          className="rounded border border-danger/20 bg-danger/[0.04] px-4 py-3 text-sm text-danger"
+          className="rounded-panel border border-error/25 bg-error-surface px-4 py-3 text-sm text-error"
         >
           {error.message}
         </p>
@@ -217,7 +251,7 @@ export function WaitlistForm({
       <button
         type="submit"
         disabled={!enabled || loading}
-        className="inline-flex h-12 w-full items-center justify-center gap-2 rounded bg-navy px-6 text-sm font-semibold text-white transition-colors hover:bg-navy-soft focus-visible:outline-accent disabled:cursor-not-allowed disabled:opacity-60"
+        className={buttonClasses({ size: "lg", className: "w-full" })}
       >
         {loading ? (
           <>

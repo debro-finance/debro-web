@@ -8,15 +8,15 @@ import { WAITLIST_HREF } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section className="relative flex min-h-[calc(100svh-4.0625rem)] items-center bg-white lg:min-h-[calc(100svh-5.0625rem)]">
+    <section className="relative flex min-h-[calc(100svh-4.0625rem)] items-center bg-background lg:min-h-[calc(100svh-5.0625rem)]">
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(circle_at_50%_0%,#eef1fd_0%,transparent_70%)]"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[34rem] bg-[radial-gradient(circle_at_50%_0%,var(--color-surface)_0%,transparent_70%)]"
       />
       <Container className="relative grid items-center gap-8 py-12 sm:gap-10 sm:py-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12 lg:py-8">
         <div className="mx-auto max-w-[34rem] lg:mx-0">
-          <p className="inline-flex items-center gap-2 rounded border border-line bg-white px-3.5 py-1.5 text-xs font-medium text-muted-strong">
-            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <p className="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 text-xs font-medium text-muted-strong">
+            <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-navy" />
             {HERO.eyebrow}
           </p>
 

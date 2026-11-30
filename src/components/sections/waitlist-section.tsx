@@ -10,10 +10,10 @@ export function WaitlistSection() {
     <Section
       id="waitlist"
       labelledBy="waitlist-title"
-      className="flex min-h-[100svh] items-center border-t border-line/70 bg-navy"
+      className="flex min-h-[100svh] items-center bg-navy"
       containerClassName="py-8"
     >
-      <div className="relative overflow-hidden rounded bg-white">
+      <div className="relative overflow-hidden rounded-editorial bg-surface">
         <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
           <div className="relative overflow-hidden bg-navy p-7 text-white sm:p-10 lg:p-12">
             <div className="relative">
@@ -44,7 +44,7 @@ export function WaitlistSection() {
             </div>
           </div>
 
-          <div className="rounded-l p-8 sm:p-10 lg:p-12">
+          <div className="p-8 sm:p-10 lg:p-12">
             <WaitlistForm enabled={isWaitlistEnabled()} />
           </div>
         </div>

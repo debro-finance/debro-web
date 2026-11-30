@@ -35,7 +35,7 @@ export function Eyebrow({
   return (
     <p
       className={`mb-4 text-xs font-semibold uppercase tracking-[0.18em] ${
-        tone === "light" ? "text-white/60" : "text-accent"
+        tone === "light" ? "text-white/60" : "text-navy"
       }`}
     >
       {children}
