@@ -7,7 +7,7 @@ export function WhyDeBro() {
     <Section
       id="why-debro"
       labelledBy="why-debro-title"
-      className="border-y border-line/70 bg-white"
+      className="border-y border-line bg-background"
     >
       <SectionHeading
         id="why-debro-title"
@@ -23,7 +23,7 @@ export function WhyDeBro() {
       />
 
       <div className="mt-12 grid gap-8 lg:grid-cols-12 lg:items-stretch lg:gap-12">
-        <article className="flex min-h-[24rem] flex-col justify-around rounded bg-navy p-7 text-white sm:p-10 lg:col-span-7 lg:min-h-[30rem] lg:p-12">
+        <article className="flex min-h-[24rem] flex-col justify-around rounded-editorial bg-navy p-7 text-white sm:p-10 lg:col-span-7 lg:min-h-[30rem] lg:p-12">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/55">
             Investment universe
           </p>
@@ -41,7 +41,7 @@ export function WhyDeBro() {
           </div>
         </article>
 
-        <ul className="flex flex-col justify-center divide-y divide-line-strong border-y border-line-strong lg:col-span-5">
+        <ul className="flex flex-col justify-center divide-y divide-line border-y border-line lg:col-span-5">
           {BENEFITS.slice(1).map((benefit) => (
             <li key={benefit.title} className="py-7 sm:py-9">
               <h3 className="text-lg font-semibold tracking-[-0.015em] text-ink sm:text-xl">

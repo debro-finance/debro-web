@@ -12,14 +12,14 @@ export function SiteFooter() {
       <Container className="py-14 sm:py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="#main" aria-label="DeBro — back to top" className="inline-flex rounded-sm">
+            <a href="#main" aria-label="DeBro — back to top" className="inline-flex rounded-sm focus-visible:outline-white">
               <Logo variant="white" className="h-6 w-auto" />
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
               Explore global investment opportunities in tokenized stocks and financial assets.
             </p>
-            <p className="mt-5 inline-flex items-center gap-2 rounded border border-white/15 px-3 py-1 text-xs font-medium text-white/70">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-emerald-300" />
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-1 text-xs font-medium text-white/70">
+              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-success-surface" />
               Prelaunch
             </p>
             <nav aria-label="Social media" className="mt-4 flex items-center gap-2">
@@ -84,7 +84,7 @@ export function SiteFooter() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-sm text-white/70 transition-colors hover:text-white"
+                    className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white"
                   >
                     {link.label}
                   </a>
@@ -93,7 +93,7 @@ export function SiteFooter() {
               <li>
                 <a
                   href={WAITLIST_HREF}
-                  className="text-sm text-white/70 transition-colors hover:text-white"
+                  className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white"
                 >
                   Join the waitlist
                 </a>
@@ -112,14 +112,14 @@ export function SiteFooter() {
             </p>
             <p className="mt-4 text-sm leading-relaxed text-white/65">
               For privacy inquiries or deletion requests, contact{" "}
-              <a className="underline-offset-4 hover:underline" href="mailto:privacy@debro.finance">
+              <a className="underline underline-offset-4 hover:underline focus-visible:outline-white" href="mailto:privacy@debro.finance">
                 privacy@debro.finance
               </a>
               .
             </p>
             <a
               href="/waitlist-privacy"
-              className="mt-4 inline-flex text-sm font-medium text-white underline-offset-4 hover:underline"
+              className="mt-4 inline-flex text-sm font-medium text-white underline-offset-4 hover:underline focus-visible:outline-white"
             >
               Read our privacy notice
             </a>

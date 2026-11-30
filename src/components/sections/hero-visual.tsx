@@ -74,7 +74,7 @@ export function HeroVisual() {
   return (
     <figure className="relative mx-auto aspect-square w-full max-w-[340px] overflow-clip sm:max-w-[440px] md:max-w-[520px]">
       <div aria-hidden="true" className="relative aspect-square w-full">
-        <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#eef1fd_0%,#eef1fd_40%,transparent_72%)] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]" />
+        <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[260px] w-[260px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,var(--color-surface)_0%,var(--color-surface)_40%,transparent_72%)] sm:h-[340px] sm:w-[340px] md:h-[400px] md:w-[400px]" />
 
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-navy/[0.07] md:border-navy/[0.08]"
@@ -112,7 +112,7 @@ export function HeroVisual() {
                 }
               >
                 <div
-                  className={`motion-safe:animate-[counter-orbit_var(--dur)_linear_var(--delay)_infinite] flex ${tile.size} items-center justify-center rounded border border-line bg-white/95 p-2 ring-1 ring-navy/5 backdrop-blur-sm ${tile.shadow} sm:p-2.5`}
+                  className={`motion-safe:animate-[counter-orbit_var(--dur)_linear_var(--delay)_infinite] flex ${tile.size} items-center justify-center rounded-input border border-line bg-surface/95 p-2 ring-1 ring-navy/5 backdrop-blur-sm ${tile.shadow} sm:p-2.5`}
                   style={
                     {
                       "--dur": `${ORBIT_DURATION}s`,

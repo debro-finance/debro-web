@@ -38,9 +38,9 @@ const INVEST_STEPS = [
 ] as const;
 
 const ALLOCATIONS = [
-  { name: "Technology", value: 58, color: "#141b3d" },
-  { name: "Financials", value: 24, color: "#2f55d4" },
-  { name: "Other", value: 18, color: "#cbd0dc" },
+  { name: "Technology", value: 58, color: "var(--color-navy)" },
+  { name: "Financials", value: 24, color: "var(--color-accent)" },
+  { name: "Other", value: 18, color: "var(--color-chart-neutral)" },
 ] as const;
 const DONUT_RADIUS = 42;
 const DONUT_CIRCUMFERENCE = 2 * Math.PI * DONUT_RADIUS;
@@ -51,7 +51,7 @@ export function DiscoverVisual() {
       <div className="border-y border-line">
         {DISCOVER_SECTIONS.map((section, index) => (
           <div key={section.eyebrow} className={`${index > 0 ? "border-t border-line" : ""} py-8`}>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-muted">
               {section.eyebrow}
             </p>
             <h4 className="mt-3 text-xl font-semibold tracking-[-0.02em] text-ink sm:text-2xl">
@@ -80,7 +80,10 @@ export function InvestVisual() {
               key={step.number}
               className="grid grid-cols-[3rem_1fr] gap-4 py-5 sm:grid-cols-[4rem_1fr]"
             >
-              <span className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-navy/20">
+              <span
+                aria-hidden="true"
+                className="text-[clamp(2rem,4vw,3rem)] font-semibold leading-none tracking-[-0.05em] text-navy/50"
+              >
                 {step.number}
               </span>
               <div>
@@ -136,7 +139,7 @@ export function ControlVisual() {
                 cy="50"
                 r={DONUT_RADIUS}
                 fill="none"
-                stroke="#e4e6ec"
+                stroke="var(--color-line)"
                 strokeWidth="11"
               />
               {ALLOCATIONS.map((allocation, index) => {

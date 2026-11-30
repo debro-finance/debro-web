@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default function WaitlistPrivacyPage() {
   return (
     <>
-      <header className="border-b border-line/70">
+      <header className="border-b border-line bg-surface">
         <Container className="flex min-h-16 items-center justify-between gap-3 py-4 sm:gap-6">
           <Link href="/" aria-label="DeBro home" className="inline-flex rounded-sm">
             <Logo className="h-6 w-auto sm:h-7" />
@@ -39,7 +39,7 @@ export default function WaitlistPrivacyPage() {
         </Container>
       </header>
 
-      <main id="main" className="min-h-screen bg-white">
+      <main id="main" className="min-h-screen bg-background">
         <Container className="max-w-3xl py-12 sm:py-16 lg:py-20">
           <article className="space-y-10 text-muted-strong">
             <header className="space-y-4">
@@ -154,7 +154,7 @@ export default function WaitlistPrivacyPage() {
                 any time by contacting us at{" "}
                 <a
                   href="mailto:privacy@debro.finance"
-                  className="text-navy underline-offset-4 hover:underline"
+                  className="text-navy underline underline-offset-4 hover:underline"
                 >
                   privacy@debro.finance
                 </a>

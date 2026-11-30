@@ -26,7 +26,7 @@ export function Security() {
               <div className="flex items-baseline gap-3">
                 <span
                   aria-hidden="true"
-                  className="text-xs font-medium tabular-nums tracking-[0.12em] text-white/40"
+                  className="text-xs font-medium tabular-nums tracking-[0.12em] text-white/60"
                 >
                   0{index + 1}
                 </span>

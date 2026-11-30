@@ -9,7 +9,7 @@ export default function NotFound() {
       <SiteHeader />
       <main id="main">
         <Section className="min-h-[60vh]">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
             404
           </p>
           <h1 className="mt-4 text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">

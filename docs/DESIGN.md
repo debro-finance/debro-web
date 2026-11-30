@@ -25,11 +25,15 @@ Single-page, English-first, responsive institutional landing aimed at prelaunch 
 - Contrast: interface neutrals and white-on-navy text meet WCAG 2.2 AA for their sizes; low-opacity utility text was raised where needed.
 
 ## Visual system
-- Design tokens live in `src/app/globals.css` as Tailwind CSS 4 `@theme` variables.
-- Approved brand token: `--color-navy` (`#141B3D`).
-- Interface-only tokens: ink, muted, line, surface, accent, success and danger. These are implementation colors, not new brand decisions.
-- Repetition is controlled through distinct section compositions, one focused waitlist panel, consistent buttons and restrained borders.
-- Provisional typeface: Inter Variable, self-hosted. See `docs/BRANDING.md`.
+- Design tokens live in `src/app/globals.css` as Tailwind CSS 4 `@theme` variables, adapted from the approved DeBro App Design System (`franRappazzini/debro-app` at `124dc04d421ab5112acf8ccacc842c12fa470ed5`).
+- Approved brand anchor: `--color-navy` (`#141B3D`). Action hover and active states use `#1E274F` and `#101632`.
+- Semantic surfaces: page background `#F0F0F2`, primary surface `#FAFAFA`, secondary surface `#E6E7EB`. Existing navy sections remain navy.
+- Neutral text: `#202124` primary, `#65676F` secondary and `#4A4C55` strong secondary. Borders use `#DDDFE4`; accessible control boundaries use `#767981`; focus uses `#315FBD` (white on navy sections).
+- Status: success `#32674D` on `#D8EBE0`; error `#A33F49` on `#F2DFE1`.
+- Geometry: pill actions (`9999px`), `44px`/`48px` action heights, `15px` action text, `10px` input radius and `12px` standard panel radius. Larger existing editorial panels use `20px`.
+- Actions are centralized in `ButtonLink`/`buttonClasses`; inputs in `inputClasses`. Both preserve native semantics and expose tokenized hover, active, focus and disabled states.
+- Repetition is controlled through distinct section compositions, one focused waitlist panel, consistent buttons and restrained borders. Existing illustrations, custom graphics and motion are preserved.
+- Provisional typeface: Inter Variable, self-hosted. See `docs/BRANDING.md` and `docs/DESIGN-SYSTEM.md`.
 
 ## Acceptance
 - [x] Real rendered QA at mobile, tablet and desktop widths.
