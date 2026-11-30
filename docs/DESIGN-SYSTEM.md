@@ -78,7 +78,7 @@ All variants use pill geometry, preserve anchor/button semantics, expose visible
 | `filled` | Secondary surface, no surrounding border, accessible 1px bottom boundary (`#767981`), error-coloured boundary when invalid |
 | `outlined` | Primary surface with a thin accessible surrounding boundary (`#767981`), error-coloured when invalid |
 
-Both variants use a `10px` radius, `16px` text, muted placeholders, a visible focus ring, and disabled colours. Native input attributes, validation, `aria-invalid`, `aria-describedby` and form contracts are preserved.
+Both variants use a `10px` radius, `16px` text, muted placeholders, a solid `2px` `#315FBD` focus ring with `1px` offset, and disabled colours. Native input attributes, validation, `aria-invalid`, `aria-describedby` and form contracts are preserved.
 
 ## Intentional differences from the app Design System
 
@@ -98,6 +98,7 @@ Both variants use a `10px` radius, `16px` text, muted placeholders, a visible fo
 - Focus rings are never colour-transitioned on buttons and inputs, so they appear immediately.
 - `prefers-reduced-motion` continues to disable animation, transitions and smooth scrolling.
 - Native checkbox indicators and existing functional icons are unchanged.
+- The three oversized section numerals (`01`, `02`, `03`) are `aria-hidden` watermark decoration at 10% navy. They are intentionally exempt from the WCAG 1.4.3 text-contrast requirement as pure decoration; darkening them to 3:1 would replace the approved editorial composition. Small ordinal and index numerals that convey or accompany information do meet AA.
 
 ## Usage
 

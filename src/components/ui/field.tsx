@@ -13,7 +13,7 @@ export function inputClasses({
 }: InputClassesOptions = {}): string {
   const base = [
     "block h-12 w-full rounded-input px-4 text-base text-ink transition-[background-color,border-color,color] placeholder:text-muted",
-    "focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
+    "focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-focus",
     "disabled:cursor-not-allowed disabled:bg-disabled-bg disabled:text-disabled-fg",
   ];
 

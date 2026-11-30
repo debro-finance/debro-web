@@ -139,8 +139,8 @@ export function ControlVisual() {
                 cy="50"
                 r={DONUT_RADIUS}
                 fill="none"
-                stroke="var(--color-line)"
                 strokeWidth="11"
+                style={{ stroke: "var(--color-line)" }}
               />
               {ALLOCATIONS.map((allocation, index) => {
                 const length = (allocation.value / 100) * DONUT_CIRCUMFERENCE;
@@ -155,12 +155,12 @@ export function ControlVisual() {
                     cy="50"
                     r={DONUT_RADIUS}
                     fill="none"
-                    stroke={allocation.color}
                     strokeWidth="11"
                     strokeLinecap="butt"
                     strokeDasharray={`${hasEntered ? length : 0} ${DONUT_CIRCUMFERENCE}`}
                     strokeDashoffset={offset}
                     style={{
+                      stroke: allocation.color,
                       transition: "stroke-dasharray 900ms cubic-bezier(0.22, 1, 0.36, 1)",
                       transitionDelay: hasEntered ? `${index * 110}ms` : "0ms",
                     }}

@@ -36,6 +36,8 @@ Focused captures exist at every width for `header`, `hero`, `how-it-works`, `faq
 
 Waitlist states exist at 1440 and 390 for `idle-enabled`, `input-focus`, `error-email`, `error-consent`, `error-server`, `loading` and `success`.
 
+The allocation donut is revealed by an `IntersectionObserver`, so a section capture can show the track before the arcs animate in. [`after-1440-donut-in-view.png`](./after/after-1440-donut-in-view.png) records the in-view state; computed arcs resolve to `#141B3D`, `#315FBD`, `#CBD0DC` and the `#DDDFE4` track.
+
 ## Layout measurements
 
 `scrollWidth` equals `innerWidth` at every tested width in both states, so there is no horizontal overflow.
@@ -81,9 +83,18 @@ axe-core 4.10.2, WCAG 2.0/2.1/2.2 A–AA tags.
 Additional checks:
 
 - Keyboard focus rings: 2 px, `#315FBD` on light surfaces, white on navy; buttons and inputs do not animate the ring colour.
+- Input focus was re-probed after review: `outline-style: solid`, `outline-width: 2px`, `outline-color: rgb(49, 95, 189)`, `outline-offset: 1px` on `:focus-visible`.
 - Reduced motion: media query matched, `scroll-behavior: auto`, hero lift and orbit animations resolve to `none`.
 - CTA destinations unchanged: header/hero/FAQ/footer waitlist CTAs target `#waitlist`; “See how it works” targets `#how-it-works`; privacy links target `/waitlist-privacy`.
 - Native checkbox indicators and existing functional icons unchanged.
+
+## Independent review remediation
+
+The independent code/architecture review found one blocking regression and two portability improvements. All were addressed before final revalidation:
+
+1. **Input focus ring (blocking).** `focus:outline-none` set Tailwind's shared `--tw-outline-style` to `none`, suppressing the 2 px focus outline even on `:focus-visible`. The class was removed and `focus-visible:outline-solid` added. The ring now renders and states were recaptured.
+2. **SVG token strokes.** Donut track and arc strokes moved from SVG presentation attributes to the `style` object so `var(--color-*)` resolves consistently outside Chromium. In-view rendering was re-verified.
+3. **Decorative ordinals.** The small Invest step numerals are now `aria-hidden` (the ordered list already conveys order), and their colour plus the Security numerals were raised to pass AA where doing so does not alter the approved composition. The three oversized watermark numerals remain a documented, exempt decorative case.
 
 ## Quality gates
 
