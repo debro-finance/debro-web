@@ -4,20 +4,22 @@ type Variant = "primary" | "secondary" | "light" | "outline-light";
 type Size = "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded font-semibold transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-[background-color,color,border-color] duration-200 focus-visible:outline-focus disabled:cursor-not-allowed disabled:opacity-60";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-navy text-white hover:bg-navy-soft focus-visible:outline-accent",
+  primary:
+    "bg-navy text-white hover:bg-navy-soft active:bg-navy-deep focus-visible:outline-focus",
   secondary:
-    "border border-line-strong bg-white text-ink hover:border-navy/30 hover:bg-surface focus-visible:outline-accent",
-  light: "bg-white text-navy hover:bg-accent-soft focus-visible:outline-white",
+    "bg-surface-secondary text-ink hover:bg-control-hover active:bg-active focus-visible:outline-focus",
+  light:
+    "bg-white text-navy hover:bg-hover active:bg-active focus-visible:outline-white",
   "outline-light":
-    "border border-white/25 text-white hover:border-white/50 hover:bg-white/10 focus-visible:outline-white",
+    "border border-white/30 text-white hover:border-white/55 hover:bg-white/10 active:bg-white/15 focus-visible:outline-white",
 };
 
 const sizes: Record<Size, string> = {
-  md: "h-11 px-5 text-sm",
-  lg: "h-12 px-6 text-[0.95rem] sm:px-7",
+  md: "h-11 px-5 text-[0.9375rem]",
+  lg: "h-12 px-6 text-[0.9375rem] sm:px-7",
 };
 
 export function buttonClasses({

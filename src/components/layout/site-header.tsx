@@ -1,12 +1,13 @@
 import { NAV_LINKS, WAITLIST_HREF } from "@/lib/site";
 
+import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/brand/logo";
 import { MobileMenu } from "@/components/layout/mobile-menu";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 border-b border-line/80 bg-white">
+    <header className="sticky top-0 z-50 border-b border-line bg-surface">
       <Container className="relative flex h-16 items-center justify-between gap-4 lg:h-20">
         <a href="#" aria-label="Scroll to top" className="cursor-pointer">
           <Logo preload className="h-[1.35rem] w-auto sm:h-6" />
@@ -28,12 +29,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
-            href={WAITLIST_HREF}
-            className="hidden h-10 items-center justify-center rounded bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-soft focus-visible:outline-accent sm:inline-flex"
-          >
+          <ButtonLink href={WAITLIST_HREF} className="max-sm:hidden">
             Join the waitlist
-          </a>
+          </ButtonLink>
           <MobileMenu links={NAV_LINKS} />
         </div>
       </Container>

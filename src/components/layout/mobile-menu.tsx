@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { buttonClasses } from "@/components/ui/button";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import { WAITLIST_HREF } from "@/lib/site";
 
@@ -64,7 +65,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
       <button
         ref={buttonRef}
         type="button"
-        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-ink transition-colors hover:bg-surface focus-visible:outline-accent"
+        className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-line bg-surface text-ink transition-colors hover:bg-hover focus-visible:outline-focus"
         aria-expanded={open}
         aria-controls="mobile-navigation"
         aria-label={open ? "Close navigation menu" : "Open navigation menu"}
@@ -87,7 +88,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
           <div
             ref={panelRef}
             id="mobile-navigation"
-            className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-card"
+            className="fixed inset-x-0 top-16 z-50 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-surface shadow-card"
           >
             <nav
               aria-label="Mobile"
@@ -99,7 +100,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block border-b border-line/70 py-3.5 text-base font-medium text-ink transition-colors hover:text-accent"
+                      className="block border-b border-line/70 py-3.5 text-base font-medium text-ink transition-colors hover:text-navy"
                     >
                       {link.label}
                     </a>
@@ -109,7 +110,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
               <a
                 href={WAITLIST_HREF}
                 onClick={() => setOpen(false)}
-                className="mt-4 inline-flex h-11 w-full items-center justify-center rounded bg-navy px-5 text-sm font-semibold text-white transition-colors hover:bg-navy-soft focus-visible:outline-accent"
+                className={buttonClasses({ className: "mt-4 w-full" })}
               >
                 Join the waitlist
               </a>

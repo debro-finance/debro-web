@@ -38,6 +38,27 @@ The SVG wordmark already contains the approved lettering and is never reproduced
 ## Visual direction
 Professional, trustworthy, sober, modern fintech — not generic crypto/Web3 aesthetics. Light theme, generous whitespace, restrained navy emphasis, subtle motion with `prefers-reduced-motion` support.
 
+## Interface palette
+
+Institutional navy **`#141B3D`** remains the brand anchor. The institutional website now consumes the approved DeBro App semantic palette for interface surfaces, text, actions, borders, focus and status states:
+
+| Role | Value |
+| --- | --- |
+| Page background | `#F0F0F2` |
+| Primary surface | `#FAFAFA` |
+| Secondary surface | `#E6E7EB` |
+| Primary text | `#202124` |
+| Secondary text | `#65676F` |
+| Primary action background / foreground | `#141B3D` / `#FFFFFF` |
+| Primary action hover / active | `#1E274F` / `#101632` |
+| Subtle border | `#DDDFE4` |
+| Control boundary | `#767981` |
+| Focus | `#315FBD` |
+| Success / surface | `#32674D` / `#D8EBE0` |
+| Error / surface | `#A33F49` / `#F2DFE1` |
+
+These are semantic interface tokens adapted from the app Design System, not additional brand marks. Existing navy sections remain navy. Tokens are defined once in `src/app/globals.css`; see `docs/DESIGN-SYSTEM.md` for component variants and intentional differences.
+
 ## Remaining brand inputs
 - [ ] Owner confirmation of the final interface typeface (provisional Inter remains valid until then).
 - [ ] Any additional official palette tokens beyond `#141B3D`.
