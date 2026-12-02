@@ -6,9 +6,6 @@ import { NAV_LINKS } from "@/lib/site";
 
 const PUBLIC_SURFACE_FILES = [
   "src/app/page.tsx",
-  "src/components/layout/site-header.tsx",
-  "src/components/layout/site-footer.tsx",
-  "src/components/layout/mobile-menu.tsx",
   "src/components/sections/hero.tsx",
   "src/components/sections/faq.tsx",
 ];

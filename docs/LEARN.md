@@ -1,7 +1,8 @@
 # DeBro Learn — editorial content foundation
 
-Status: **Phase 1 infrastructure implemented; public release disabled.** The owner must
-complete the Design & UX phase and editorial review before enabling Learn in production.
+Status: **Phase 1 infrastructure and Phase 2 Design & UX implemented; public release
+disabled.** The owner must complete visual approval and editorial review before enabling
+Learn in production. See `docs/LEARN-DESIGN.md` for the implemented layout and typography.
 
 ## Scope
 

@@ -36,12 +36,12 @@ function KeyTakeaways({ title, children }: { title?: string; children?: ReactNod
   return (
     <aside
       aria-label={title ?? "Key takeaways"}
-      className="rounded-panel border border-line bg-surface p-5 sm:p-6"
+      className="my-8 rounded-panel bg-surface-secondary px-5 py-6 sm:px-6"
     >
-      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-navy">
+      <p className="text-base font-semibold text-navy">
         {title ?? "Key takeaways"}
       </p>
-      <div className="mt-3 space-y-3 text-sm leading-relaxed text-muted-strong">
+      <div className="mt-3 space-y-3 text-[15px] leading-[1.75] text-muted-strong [&_ul]:list-disc [&_ul]:pl-5 [&_li]:mt-2">
         {children}
       </div>
     </aside>
@@ -52,7 +52,7 @@ function EditorialNote({ title, children }: { title?: string; children?: ReactNo
   return (
     <aside
       aria-label={title ?? "Editorial note"}
-      className="rounded-panel border-l-4 border-navy bg-surface-secondary p-5 text-sm leading-relaxed text-muted-strong"
+      className="my-8 border-l-2 border-navy pl-5 text-[15px] leading-[1.75] text-muted-strong"
     >
       <p className="font-semibold text-ink">{title ?? "Editorial note"}</p>
       <div className="mt-2 space-y-2">{children}</div>
@@ -70,14 +70,14 @@ function Figure({
   caption?: string;
 }) {
   return (
-    <figure className="space-y-3">
-      <div className="relative aspect-[16/9] overflow-hidden rounded-panel border border-line bg-surface-secondary">
+    <figure className="my-8 space-y-3">
+      <div className="relative min-h-52 overflow-hidden rounded-panel bg-surface-secondary">
         <Image
           src={src}
           alt={alt}
           fill
           sizes="(min-width: 1024px) 720px, 100vw"
-          className="object-cover"
+          className="object-contain p-3"
         />
       </div>
       {caption ? (
@@ -135,8 +135,8 @@ export function createLearnMdxComponents(sources: LearnSource[]): MDXComponents 
       );
     },
     table: ({ children }) => (
-      <div className="overflow-x-auto">
-        <table className="w-full border-collapse text-left text-sm">{children}</table>
+      <div className="my-6 max-w-full overflow-x-auto rounded-panel border border-line bg-surface">
+        <table className="min-w-[560px] w-full border-collapse text-left text-sm">{children}</table>
       </div>
     ),
     thead: ({ children }) => <thead className="border-b border-line-strong">{children}</thead>,

@@ -92,3 +92,37 @@ export const NAV_LINKS = [
   { href: "#security", label: "Security" },
   { href: "#faq", label: "FAQ" },
 ] as const;
+
+export type NavLink = { href: string; label: string };
+
+export function getPrimaryNavLinks(): readonly NavLink[] {
+  if (!isLearnEnabled()) {
+    return NAV_LINKS;
+  }
+
+  return [
+    ...NAV_LINKS,
+    { href: LEARN_PATH, label: "Learn" },
+  ];
+}
+
+export function getContextualNavLinks(onLearnRoute: boolean): readonly NavLink[] {
+  return getContextualNavLinksForExposure(onLearnRoute, isLearnEnabled());
+}
+
+export function getContextualNavLinksForExposure(
+  onLearnRoute: boolean,
+  learnEnabled: boolean,
+): readonly NavLink[] {
+  const links = learnEnabled
+    ? [...NAV_LINKS, { href: LEARN_PATH, label: "Learn" }]
+    : NAV_LINKS;
+
+  if (!onLearnRoute) {
+    return links;
+  }
+
+  return links.map((link) =>
+    link.href.startsWith("#") ? { ...link, href: `/${link.href}` } : link,
+  );
+}

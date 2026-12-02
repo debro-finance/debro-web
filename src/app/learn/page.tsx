@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { LearnArticleCard } from "@/components/learn/article-card";
 import { LearnShell } from "@/components/learn/learn-shell";
+import { LearnWaitlistCta } from "@/components/learn/learn-cta";
 import { Container } from "@/components/ui/container";
 import {
   getLatestPublishedArticle,
   getPublishedArticlesForListing,
 } from "@/lib/learn/articles";
 import { buildLearnIndexMetadata } from "@/lib/seo";
-import { LEARN_EDITORIAL_POLICY_PATH, LEARN_TITLE, isLearnEnabled } from "@/lib/site";
+import { LEARN_TITLE, isLearnEnabled } from "@/lib/site";
 
 export const dynamic = "force-static";
 
@@ -31,29 +31,30 @@ export default function LearnIndexPage() {
 
   return (
     <LearnShell>
-      <Container className="py-12 sm:py-16">
-        <header className="max-w-3xl">
+      <Container className="pt-12 pb-10 sm:pt-20 sm:pb-16">
+        <header className="max-w-[600px]">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
-            DeBro Learn
+            DEBRO LEARN
           </p>
-          <h1 className="mt-4 text-balance text-4xl font-semibold tracking-[-0.035em] text-navy sm:text-5xl">
-            Clear education for tokenized markets.
+          <h1 className="mt-4 text-[36px] font-semibold leading-[1.08] tracking-[-0.035em] text-navy sm:text-[44px] lg:text-[56px]">
+            Understand what you invest in.
           </h1>
-          <p className="mt-5 text-base leading-relaxed text-muted-strong sm:text-lg">
-            Objective explainers and guides about tokenized assets, investing, financial
-            markets, and blockchain infrastructure. Educational content only.
+          <p className="mt-5 text-base leading-[1.75] text-muted sm:text-lg">
+            Explore tokenized assets, financial markets, and the fundamentals of investing.
           </p>
         </header>
+      </Container>
 
+      <Container className="pb-16 sm:pb-20">
         {latest ? (
-          <section aria-labelledby="latest-article" className="mt-12">
+          <section aria-labelledby="latest-article">
             <h2
               id="latest-article"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"
+              className="mb-5 text-xs font-semibold uppercase tracking-[0.16em] text-muted"
             >
-              Latest article
+              LATEST ARTICLE
             </h2>
-            <div className="mt-4">
+            <div>
               <LearnArticleCard article={latest} featured />
             </div>
           </section>
@@ -64,14 +65,14 @@ export default function LearnIndexPage() {
         )}
 
         {articles.length > 0 ? (
-          <section aria-labelledby="all-articles" className="mt-12">
+          <section aria-labelledby="all-articles" className="mt-16 sm:mt-20">
             <h2
               id="all-articles"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"
+              className="text-[28px] font-semibold tracking-[-0.025em] text-navy sm:text-[32px]"
             >
-              More articles
+              Explore articles
             </h2>
-            <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <div className="mt-2">
               {articles.map((article) => (
                 <LearnArticleCard key={article.slug} article={article} />
               ))}
@@ -79,16 +80,7 @@ export default function LearnIndexPage() {
           </section>
         ) : null}
 
-        <p className="mt-12 text-sm text-muted">
-          Read our{" "}
-          <Link
-            href={LEARN_EDITORIAL_POLICY_PATH}
-            className="font-medium text-navy underline-offset-4 hover:underline"
-          >
-            editorial policy
-          </Link>
-          .
-        </p>
+        <LearnWaitlistCta />
       </Container>
     </LearnShell>
   );

@@ -1,18 +1,20 @@
-import { NAV_LINKS, WAITLIST_HREF } from "@/lib/site";
+import { NAV_LINKS, WAITLIST_HREF, isLearnEnabled, LEARN_EDITORIAL_POLICY_PATH, LEARN_PATH } from "@/lib/site";
 import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/brand/logo";
 
-export function SiteFooter() {
+export function SiteFooter({ onLearnRoute = false }: { onLearnRoute?: boolean }) {
   const year = new Date().getFullYear();
+  const learnEnabled = isLearnEnabled();
+  const waitlistHref = onLearnRoute ? "/#waitlist" : WAITLIST_HREF;
 
   return (
     <footer className="bg-navy text-white">
       <Container className="py-14 sm:py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <a href="#main" aria-label="DeBro — back to top" className="inline-flex rounded-sm focus-visible:outline-white">
+            <a href={onLearnRoute ? "/" : "#main"} aria-label={onLearnRoute ? "DeBro home" : "DeBro — back to top"} className="inline-flex rounded-sm focus-visible:outline-white">
               <Logo variant="white" className="h-6 w-auto" />
             </a>
             <p className="mt-5 max-w-xs text-sm leading-relaxed text-white/65">
@@ -90,9 +92,23 @@ export function SiteFooter() {
                   </a>
                 </li>
               ))}
+              {learnEnabled ? (
+                <>
+                  <li>
+                    <a href={LEARN_PATH} className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white">
+                      Learn
+                    </a>
+                  </li>
+                  <li>
+                    <a href={LEARN_EDITORIAL_POLICY_PATH} className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white">
+                      Editorial policy
+                    </a>
+                  </li>
+                </>
+              ) : null}
               <li>
                 <a
-                  href={WAITLIST_HREF}
+                  href={waitlistHref}
                   className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white"
                 >
                   Join the waitlist
