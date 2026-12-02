@@ -113,7 +113,7 @@ describe("robots and sitemap", () => {
       sitemap: "https://debro.finance/sitemap.xml",
     });
 
-    const sitemap = buildSitemap();
+    const sitemap = buildSitemap({ learnEnabled: false });
     expect(sitemap).toHaveLength(1);
     expect(sitemap[0]?.url).toBe("https://debro.finance/");
   });

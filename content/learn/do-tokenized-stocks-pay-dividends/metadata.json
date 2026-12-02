@@ -7,8 +7,8 @@
   "type": "Explainer",
   "level": "Beginner",
   "author": "DeBro Editorial",
-  "status": "draft",
-  "publishedAt": null,
+  "status": "published",
+  "publishedAt": "2026-12-02",
   "updatedAt": null,
   "coverImage": {
     "src": "/learn/covers/do-tokenized-stocks-pay-dividends.webp",
@@ -74,6 +74,13 @@
       "title": "Ex-Dividend Dates: When Are You Entitled to Stock and Cash Dividends",
       "publisher": "Investor.gov (U.S. SEC)",
       "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "aaplx-final-terms",
+      "title": "Final Terms for Product Nr. 18 Apple xStock AAPLx",
+      "publisher": "Backed Assets (JE) Limited",
+      "url": "https://sppdownloaddocumentservice.l-p-a.com/api/DownloadDocument/UPI/CH1436219187/BF%20Final%20Terms%20AND%20Summary%20%28PDF%29",
       "accessedAt": "2026-12-02"
     }
   ]

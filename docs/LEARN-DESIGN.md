@@ -1,6 +1,7 @@
 # DeBro Learn — Design & UX
 
-Status: **Phase 2 implementation complete; owner visual approval pending.**
+Status: **Phase 2 implementation complete; Phase 3 release preparation in draft PR #36;
+owner visual approval of the public entry point pending.**
 
 ## Shared system
 
@@ -10,10 +11,12 @@ Learn has no independent logo or parallel design system.
 
 ## Release exposure
 
-Public Learn navigation and routes remain controlled by `LEARN_RELEASE_READY` and
-`isLearnEnabled()`. `LEARN_RELEASE_READY` remains `false`. A local development preview
-requires `NODE_ENV=development` and `LEARN_DEV_PREVIEW=true`; preview and production
-builds cannot enable Learn through that mechanism.
+Public Learn navigation and routes are controlled by `LEARN_RELEASE_READY` and
+`isLearnEnabled()`. The release gate is enabled in the Phase 3 release-preparation PR, so
+Learn appears in the institutional header, mobile navigation and footer. Public availability
+still depends on the owner's merge into `main` and an approved production deployment. In
+local development, `LEARN_DEV_PREVIEW=true` can enable the routes when the gate is off; it
+can never enable Learn in a production build, including Vercel Preview.
 
 ## Index layout
 

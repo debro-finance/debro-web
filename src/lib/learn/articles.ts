@@ -114,10 +114,34 @@ function toArticle(record: LearnRecord): LearnArticle {
   };
 }
 
+/**
+ * Preferred reading order for the initial editorial collection. It is only
+ * used to break ties between these articles when their publication dates are
+ * identical; publication date remains the primary sort key.
+ */
+const INITIAL_COLLECTION_ORDER = [
+  "what-are-tokenized-stocks",
+  "tokenized-stocks-vs-traditional-stocks",
+  "do-tokenized-stocks-pay-dividends",
+] as const;
+
+const INITIAL_COLLECTION_RANK = new Map<string, number>(
+  INITIAL_COLLECTION_ORDER.map((slug, index) => [slug, index]),
+);
+
 function sortPublished<T extends { publishedAt: string; slug: string }>(items: T[]): T[] {
   return [...items].sort((left, right) => {
     if (left.publishedAt !== right.publishedAt) {
       return left.publishedAt < right.publishedAt ? 1 : -1;
+    }
+    const leftRank = INITIAL_COLLECTION_RANK.get(left.slug);
+    const rightRank = INITIAL_COLLECTION_RANK.get(right.slug);
+    if (
+      leftRank !== undefined &&
+      rightRank !== undefined &&
+      leftRank !== rightRank
+    ) {
+      return leftRank - rightRank;
     }
     if (left.slug !== right.slug) {
       return left.slug < right.slug ? -1 : 1;

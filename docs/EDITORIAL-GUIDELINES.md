@@ -52,6 +52,9 @@ is not an offer to buy or sell a financial instrument.
 - Cite the specific document, not a homepage, whenever possible. Record an access date.
 - Do not generalize one issuer's terms across the market. Say "this product's terms
   provide..." rather than "tokenized assets provide...".
+- When describing issuer-specific rights, collateral or income treatment, cite the
+  applicable prospectus and the product-specific Final Terms. One product's Final Terms do
+  not establish the contractual terms of every product in a collection.
 - Distinguish:
   - economic exposure from direct legal ownership;
   - token transferability from redemption rights;

@@ -85,9 +85,11 @@ Dividends are part of an investment's total return. They are not automatically a
 
 ## How do xStocks handle dividends?
 
-xStocks provides an example of automatic dividend reinvestment in tokenized equity markets.
+According to xStocks' official documentation, dividends are reinvested after applicable withholding taxes, with the resulting economic exposure reflected through an on-chain multiplier. <Citation source="xstocks-dividends" />
 
-According to its official documentation, dividends received on underlying shares are reinvested after applicable withholding taxes. The resulting increase in underlying equity exposure is reflected through an on-chain multiplier. <Citation source="xstocks-dividends" />
+For example, the Final Terms of Apple xStock (AAPLx), dated May 8, 2026, specify that income from the underlying shares is incorporated into the reference value through rebasing, net of taxes. <Citation source="aaplx-final-terms" />
+
+This mechanism does not grant token holders a direct shareholder entitlement to dividends. The applicable product-specific Final Terms determine the contractual treatment of income.
 
 On Solana, xStocks uses a feature of the Token-2022 standard called Scaled UI Amount.
 

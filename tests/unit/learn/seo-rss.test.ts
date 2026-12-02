@@ -9,7 +9,7 @@ import {
   buildLearnIndexMetadata,
   buildSitemap,
 } from "@/lib/seo";
-import { isLearnEnabled } from "@/lib/site";
+import { LEARN_RELEASE_READY, isLearnEnabled } from "@/lib/site";
 
 const article: LearnArticleSummary = {
   slug: "tokenized-assets-explained",
@@ -45,14 +45,15 @@ afterEach(() => {
 });
 
 describe("Learn release readiness", () => {
-  it("stays disabled by default and outside development", () => {
-    expect(isLearnEnabled()).toBe(false);
+  it("follows the centralized release gate regardless of preview flags", () => {
+    expect(LEARN_RELEASE_READY).toBe(true);
+    expect(isLearnEnabled()).toBe(true);
 
     vi.stubEnv("NODE_ENV", "production");
     vi.stubEnv("LEARN_DEV_PREVIEW", "true");
-    expect(isLearnEnabled()).toBe(false);
+    expect(isLearnEnabled()).toBe(true);
 
-    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("LEARN_DEV_PREVIEW", "");
     expect(isLearnEnabled()).toBe(true);
   });
 });
