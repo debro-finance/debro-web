@@ -40,7 +40,8 @@ Metadata uses category/type text, a neutral difficulty bar, and reading time.
 KeyTakeaways use the secondary surface; EditorialNote uses a thin navy left border.
 Tables scroll inside a contained region. Figures require intrinsic pixel dimensions and use
 responsive containment, preserving their aspect ratio without cropping. Citations link to
-stable source entries.
+stable source entries. Copy-link feedback wraps inside the viewport and stays above adjacent
+media at narrow widths.
 
 ## Local visual preview
 
@@ -69,3 +70,7 @@ down and back up, and expand its native disclosure below 1024px.
 After stopping the dev server, remove the disposable worktree with
 `git worktree remove --force "$PREVIEW_DIR"`. No temporary article, generated asset or
 fixture route should be copied into the production worktree.
+
+For visual QA against the real Phase 3 collection, use the isolated worktree procedure in
+`docs/LEARN.md` instead of the fixture generator. It temporarily publishes the three drafts
+inside its own worktree and never commits that state.

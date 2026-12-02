@@ -1,8 +1,11 @@
 # DeBro Learn — editorial content foundation
 
-Status: **Phase 1 infrastructure and Phase 2 Design & UX implemented; public release
-disabled.** The owner must complete visual approval and editorial review before enabling
-Learn in production. See `docs/LEARN-DESIGN.md` for the implemented layout and typography.
+Status: **Phase 1 infrastructure, Phase 2 Design & UX and Phase 3 initial editorial
+content integrated; public release disabled.** The three initial articles are committed as
+drafts and the approved editorial-policy copy is rendered in the policy route. The owner
+must still approve publication and complete the outstanding contractual review before
+Learn is enabled in production. See `docs/LEARN-DESIGN.md` for the implemented layout and
+typography.
 
 ## Scope
 
@@ -23,7 +26,7 @@ content/learn/
     └── article.mdx
 
 public/learn/
-├── covers/       # 16:9 article cover images
+├── covers/       # 3:2 article cover images (1536x1024 in the initial collection)
 ├── diagrams/     # in-article diagrams
 └── og/           # 1200x630 Open Graph images
 ```
@@ -143,9 +146,9 @@ editing an article or generated registry if a hot reload does not re-run `next.c
 | `/learn/editorial-policy` | Editorial policy |
 | `/learn/rss.xml` | RSS 2.0 feed |
 
-Learn readiness is centralized in `src/lib/site.ts`. `LEARN_RELEASE_READY` is `false` in
-Phase 1. Every Learn route returns `404` while Learn is disabled. A local-only preview can
-be enabled with `NODE_ENV=development` and `LEARN_DEV_PREVIEW=true`; this cannot enable
+Learn readiness is centralized in `src/lib/site.ts`. `LEARN_RELEASE_READY` remains `false`
+after Phase 3. Every Learn route returns `404` while Learn is disabled. A local-only preview
+can be enabled with `NODE_ENV=development` and `LEARN_DEV_PREVIEW=true`; this cannot enable
 Learn in a production build, including Vercel Preview.
 
 Learn is not added to the public header, footer or landing-page navigation. Enabling Learn
@@ -168,6 +171,70 @@ SEO system:
   **and** the site is indexable. Drafts and the RSS feed are never listed.
 - `/learn/rss.xml` is served only when Learn is enabled **and** the site is indexable. It
   contains published articles only and escapes XML values.
+
+## Initial editorial collection (Phase 3)
+
+Three approved articles are committed as drafts. All use the `Tokenized Assets` category
+and the institutional byline `DeBro Editorial`.
+
+| Slug | Title | Type | Level |
+| --- | --- | --- | --- |
+| `what-are-tokenized-stocks` | What Are Tokenized Stocks? | Explainer | Beginner |
+| `tokenized-stocks-vs-traditional-stocks` | Tokenized Stocks vs. Traditional Stocks: What Do You Actually Own? | Comparison | Intermediate |
+| `do-tokenized-stocks-pay-dividends` | Do Tokenized Stocks Pay Dividends? | Explainer | Beginner |
+
+Each article ships with an approved 1536x1024 WebP cover (3:2), an original SVG diagram
+whose intrinsic dimensions match its `<Figure>` declaration, and a 1200x630 PNG Open Graph
+image. Do not regenerate or substitute this artwork.
+
+### Draft content and asset isolation
+
+The three `metadata.json` records remain `status: "draft"` with `publishedAt: null` and
+`updatedAt: null`. Their covers, diagrams and Open Graph images are kept outside the
+repository in the editorial package's `staged-assets/learn/` directory, not under
+`public/learn/`. The validator rejects public assets associated with draft articles and
+unreferenced files under `public/learn/`, and the committed generated registry stays empty
+while no article is published.
+
+A draft GitHub PR does not provide confidentiality. Do not publish the article text, the
+complete editorial package or staged artwork unless the owner accepts that visibility.
+
+### Local visual QA with real content
+
+Use a disposable worktree, never this one:
+
+```bash
+QA_DIR="$(mktemp -d /tmp/debro-learn-phase3-qa.XXXXXX)"
+git worktree add --detach "$QA_DIR" HEAD
+cd "$QA_DIR"
+npm ci
+# Temporarily set all three records to published with the current UTC date,
+# then copy the nine staged assets into public/learn/{covers,diagrams,og}.
+npm run learn:registry
+LEARN_DEV_PREVIEW=true npm run dev -- --hostname 127.0.0.1 --port 3003
+```
+
+Inspect `/learn`, all three article routes and `/learn/editorial-policy` at 320, 390, 768,
+1024 and 1440px, including the mobile table of contents, sticky desktop table of contents,
+comparison tables, diagrams, related articles and waitlist call to action. Check that no
+page scrolls horizontally at the document level. Delete the worktree with
+`git worktree remove --force "$QA_DIR"` when finished. Never commit the temporary
+publication changes.
+
+### Publication procedure
+
+Publication requires explicit owner approval. In a subsequent approved change:
+
+1. Assign the real publication date and set all three records to `published`.
+2. Copy the nine approved assets into `public/learn/`.
+3. Run `npm run learn:registry` and commit the generated registry.
+4. Enable `LEARN_RELEASE_READY` and add Learn's intentional public entry point.
+5. Repeat visual QA, the full check suite and the production route review.
+6. Merge to `development`; only the owner merges `development` to `main`.
+
+Do not invent publication dates. If the same date is used for all three articles, the
+existing same-date slug sorting decides the featured article; do not add a custom ordering
+field. Keep `updatedAt: null` on initial publication.
 
 ## Author workflow
 
@@ -196,6 +263,9 @@ temporary fixtures outside `content/learn/`.
 
 - [ ] Owner approves Learn's public entry point and visual design.
 - [ ] Initial articles complete human editorial, factual, risk and accessibility review.
+- [ ] Outstanding issuer-contract review (base prospectus, supplements and final terms) is
+      resolved, or the owner explicitly accepts the documented limitation.
+- [ ] Editorial contact address and integration disclosures are confirmed by the owner.
 - [ ] `LEARN_RELEASE_READY` is changed only in an owner-approved release PR.
 - [ ] Learn is linked from the public site only in that release PR.
 - [ ] Indexing remains gated by `SITE_INDEXABLE=true` **and** `VERCEL_ENV=production`.
