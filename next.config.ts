@@ -1,4 +1,11 @@
 import type { NextConfig } from "next";
+import createMDX from "@next/mdx";
+
+import { createLearnRegistry } from "./src/lib/learn/articles";
+
+// Validate editorial content before Next.js can compile any imported MDX.
+// The npm prebuild/predev scripts generate the published-only registry first.
+createLearnRegistry({ checkGeneratedRegistry: true });
 
 const noindex =
   process.env.SITE_INDEXABLE !== "true" ||
@@ -32,4 +39,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+const withMDX = createMDX({
+  options: {
+    // Turbopack requires serializable plugin names rather than imported functions.
+    remarkPlugins: ["remark-gfm"],
+    rehypePlugins: [],
+  },
+});
+
+export default withMDX(nextConfig);
