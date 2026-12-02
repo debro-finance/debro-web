@@ -34,7 +34,7 @@ export type LearnEditorialComponent = (typeof LEARN_EDITORIAL_COMPONENTS)[number
 const COMPONENT_PROPERTIES: Record<LearnEditorialComponent, Set<string>> = {
   KeyTakeaways: new Set(["title"]),
   EditorialNote: new Set(["title"]),
-  Figure: new Set(["src", "alt", "caption"]),
+  Figure: new Set(["src", "alt", "caption", "width", "height"]),
   Citation: new Set(["source"]),
 };
 
@@ -343,11 +343,28 @@ function validateComponent(
   if (name === "Figure") {
     const rawSrc = values.get("src");
     const rawAlt = values.get("alt");
+    const rawWidth = values.get("width");
+    const rawHeight = values.get("height");
     if (!rawSrc || rawSrc.trim() === "") {
       issues.push(issue(options, "Figure requires a static src property.", line, "Figure.src"));
     }
     if (!rawAlt || rawAlt.trim() === "") {
       issues.push(issue(options, "Figure requires a static alt property.", line, "Figure.alt"));
+    }
+    for (const [dimension, value] of [
+      ["width", rawWidth],
+      ["height", rawHeight],
+    ] as const) {
+      if (!value || !/^[1-9]\d{0,3}$/.test(value)) {
+        issues.push(
+          issue(
+            options,
+            `Figure requires a positive integer ${dimension} between 1 and 9999.`,
+            line,
+            `Figure.${dimension}`,
+          ),
+        );
+      }
     }
     if (rawSrc && rawAlt) {
       imageSources.push(rawSrc);

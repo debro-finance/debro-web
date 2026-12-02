@@ -28,7 +28,7 @@ export default function EditorialPolicyPage() {
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">
               DeBro Learn
             </p>
-            <h1 className="text-balance text-4xl font-semibold tracking-[-0.035em] text-navy sm:text-5xl">
+            <h1 className="text-balance text-[32px] font-semibold tracking-[-0.035em] text-navy sm:text-[40px] lg:text-[48px]">
               Editorial policy
             </h1>
             <p className="text-base leading-relaxed text-muted-strong sm:text-lg">
@@ -39,8 +39,8 @@ export default function EditorialPolicyPage() {
           </header>
 
           <section aria-labelledby="purpose" className="space-y-4">
-            <h2 id="purpose" className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Purpose and scope
+            <h2 id="purpose" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Our purpose
             </h2>
             <p className="leading-relaxed text-muted-strong">
               Our goal is to make complex financial and technical subjects clearer without
@@ -51,8 +51,8 @@ export default function EditorialPolicyPage() {
           </section>
 
           <section aria-labelledby="research" className="space-y-4">
-            <h2 id="research" className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Research and sourcing
+            <h2 id="research" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Research and sources
             </h2>
             <p className="leading-relaxed text-muted-strong">
               Writers prefer primary sources such as issuer documentation, regulatory filings,
@@ -68,9 +68,20 @@ export default function EditorialPolicyPage() {
             </p>
           </section>
 
+          <section aria-labelledby="standards" className="space-y-4">
+            <h2 id="standards" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Editorial standards
+            </h2>
+            <p className="leading-relaxed text-muted-strong">
+              Learn articles explain subjects clearly, qualify claims, distinguish facts from
+              interpretation, and disclose relevant limitations. Educational content must not
+              imply guaranteed outcomes or present marketing language as a statement of fact.
+            </p>
+          </section>
+
           <section aria-labelledby="review" className="space-y-4">
-            <h2 id="review" className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Human review before publication
+            <h2 id="review" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Review process
             </h2>
             <p className="leading-relaxed text-muted-strong">
               Every article receives human editorial review before publication. Review covers
@@ -78,6 +89,12 @@ export default function EditorialPolicyPage() {
               links, accessibility, and adherence to this policy. No autonomous financial content
               publication is authorized.
             </p>
+          </section>
+
+          <section aria-labelledby="ai" className="space-y-4">
+            <h2 id="ai" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Use of AI
+            </h2>
             <p className="leading-relaxed text-muted-strong">
               AI-assisted research and drafting may be used, but it is not a substitute for
               human verification. Authors and reviewers remain responsible for the published
@@ -86,8 +103,8 @@ export default function EditorialPolicyPage() {
           </section>
 
           <section aria-labelledby="updates" className="space-y-4">
-            <h2 id="updates" className="text-2xl font-semibold tracking-[-0.02em] text-ink">
-              Updates and corrections
+            <h2 id="updates" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Corrections and updates
             </h2>
             <p className="leading-relaxed text-muted-strong">
               We review general educational content approximately every six months and update it
@@ -100,15 +117,25 @@ export default function EditorialPolicyPage() {
           <section aria-labelledby="independence" className="space-y-4">
             <h2
               id="independence"
-              className="text-2xl font-semibold tracking-[-0.02em] text-ink"
+              className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]"
             >
-              Independence and commercial relationships
+              Conflicts of interest
             </h2>
             <p className="leading-relaxed text-muted-strong">
               Educational content should not be used to imply guaranteed returns, safety,
               liquidity, regulatory approval, or unrestricted access. Where DeBro has a relevant
               commercial relationship, the article should disclose it clearly. Marketing language
               does not replace balanced discussion of benefits, risks, and limitations.
+            </p>
+          </section>
+
+          <section aria-labelledby="disclaimer" className="space-y-4">
+            <h2 id="disclaimer" className="text-[24px] font-semibold tracking-[-0.02em] text-navy sm:text-[26px] lg:text-[28px]">
+              Educational disclaimer
+            </h2>
+            <p className="leading-relaxed text-muted-strong">
+              DeBro Learn is educational content. It is not investment, legal, tax, or accounting
+              advice, and it is not an offer to buy or sell a financial instrument.
             </p>
           </section>
 

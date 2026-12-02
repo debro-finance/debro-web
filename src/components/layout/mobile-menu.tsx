@@ -3,11 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 import { buttonClasses } from "@/components/ui/button";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
-import { WAITLIST_HREF } from "@/lib/site";
-
 type NavLink = { href: string; label: string };
 
-export function MobileMenu({ links }: { links: readonly NavLink[] }) {
+export function MobileMenu({
+  links,
+  waitlistHref = "#waitlist",
+  activeLearn = false,
+}: {
+  links: readonly NavLink[];
+  waitlistHref?: string;
+  activeLearn?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -100,7 +106,16 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
                     <a
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className="block border-b border-line/70 py-3.5 text-base font-medium text-ink transition-colors hover:text-navy"
+                      aria-current={
+                        activeLearn && link.label === "Learn"
+                          ? "page"
+                          : undefined
+                      }
+                      className={
+                        activeLearn && link.label === "Learn"
+                          ? "block border-b border-line/70 py-3.5 text-base font-semibold text-navy"
+                          : "block border-b border-line/70 py-3.5 text-base font-medium text-ink transition-colors hover:text-navy"
+                      }
                     >
                       {link.label}
                     </a>
@@ -108,7 +123,7 @@ export function MobileMenu({ links }: { links: readonly NavLink[] }) {
                 ))}
               </ul>
               <a
-                href={WAITLIST_HREF}
+                href={waitlistHref}
                 onClick={() => setOpen(false)}
                 className={buttonClasses({ className: "mt-4 w-full" })}
               >

@@ -40,7 +40,7 @@ A short paragraph with five words.
 Component body words.
 </KeyTakeaways>
 
-<Figure src="/learn/diagrams/example.webp" alt="Diagram alternative text" caption="Figure caption words" />
+<Figure src="/learn/diagrams/example.webp" alt="Diagram alternative text" width="1200" height="800" caption="Figure caption words" />
 `);
 
     expect(countReadableWords(tree)).toBe(30);

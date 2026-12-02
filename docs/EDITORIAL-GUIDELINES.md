@@ -25,7 +25,8 @@ is not an offer to buy or sell a financial instrument.
   substitute for explanation.
 - Use `<KeyTakeaways>` for a short summary and `<EditorialNote>` for a qualification or
   disclosure. Do not overuse either component.
-- Use `<Figure />` for diagrams with descriptive alternative text and an optional caption.
+- Use `<Figure />` for diagrams with descriptive alternative text, quoted intrinsic `width`
+  and `height` values, and an optional caption.
 - Use `<Citation source="..." />` for claims that depend on an external source.
 
 ## Claims and sourcing
