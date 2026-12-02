@@ -76,6 +76,8 @@ authoring subset is deliberately narrow:
   unless you intend to change their anchors.
 - Editorial components: `<KeyTakeaways>`, `<EditorialNote>`, `<Figure />` and
   `<Citation source="..." />`.
+- Figures require quoted positive integer `width` and `height` values matching the source
+  image dimensions, so intrinsic proportions and layout space are reserved before loading.
 - Root-relative links, heading anchors and absolute `http`, `https` or `mailto` links.
 
 Rejected by validation:

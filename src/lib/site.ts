@@ -96,7 +96,11 @@ export const NAV_LINKS = [
 export type NavLink = { href: string; label: string };
 
 export function getPrimaryNavLinks(): readonly NavLink[] {
-  if (!isLearnEnabled()) {
+  return getPrimaryNavLinksForExposure(isLearnEnabled());
+}
+
+export function getPrimaryNavLinksForExposure(learnEnabled: boolean): readonly NavLink[] {
+  if (!learnEnabled) {
     return NAV_LINKS;
   }
 
@@ -114,9 +118,7 @@ export function getContextualNavLinksForExposure(
   onLearnRoute: boolean,
   learnEnabled: boolean,
 ): readonly NavLink[] {
-  const links = learnEnabled
-    ? [...NAV_LINKS, { href: LEARN_PATH, label: "Learn" }]
-    : NAV_LINKS;
+  const links = getPrimaryNavLinksForExposure(learnEnabled);
 
   if (!onLearnRoute) {
     return links;

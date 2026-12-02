@@ -23,8 +23,8 @@ function LearnHeading({
       id={id || undefined}
       className={
         level === 2
-          ? "scroll-mt-28 text-2xl font-semibold tracking-[-0.02em] text-navy sm:text-3xl"
-          : "scroll-mt-28 text-xl font-semibold tracking-[-0.015em] text-ink"
+          ? "scroll-mt-28 font-semibold tracking-[-0.02em] text-navy"
+          : "scroll-mt-28 font-semibold tracking-[-0.015em] text-ink"
       }
     >
       {children}
@@ -64,20 +64,25 @@ function Figure({
   src,
   alt,
   caption,
+  width,
+  height,
 }: {
   src: string;
   alt: string;
   caption?: string;
+  width: string;
+  height: string;
 }) {
   return (
     <figure className="my-8 space-y-3">
-      <div className="relative min-h-52 overflow-hidden rounded-panel bg-surface-secondary">
+      <div className="flex min-w-0 justify-center overflow-hidden rounded-panel bg-surface-secondary p-3 sm:p-4">
         <Image
           src={src}
           alt={alt}
-          fill
+          width={Number(width)}
+          height={Number(height)}
           sizes="(min-width: 1024px) 720px, 100vw"
-          className="object-contain p-3"
+          className="h-auto max-h-[70vh] w-auto max-w-full object-contain"
         />
       </div>
       {caption ? (
@@ -122,6 +127,18 @@ export function createLearnMdxComponents(sources: LearnSource[]): MDXComponents 
     Figure,
     Citation: ({ source }: { source?: string }) =>
       source ? <Citation source={source} sources={sources} /> : null,
+    img: ({ src, alt, title }) =>
+      typeof src === "string" ? (
+        <Image
+          src={src}
+          alt={alt ?? ""}
+          title={title}
+          width={1200}
+          height={675}
+          sizes="(min-width: 1024px) 720px, 100vw"
+          className="my-6 h-auto max-h-[70vh] max-w-full rounded-panel object-contain"
+        />
+      ) : null,
     a: ({ href, children }) => {
       const external = typeof href === "string" && /^https?:\/\//.test(href);
       return (
@@ -140,12 +157,25 @@ export function createLearnMdxComponents(sources: LearnSource[]): MDXComponents 
       </div>
     ),
     thead: ({ children }) => <thead className="border-b border-line-strong">{children}</thead>,
-    th: ({ children }) => <th className="px-3 py-2 font-semibold text-ink">{children}</th>,
+    th: ({ children }) => <th className="bg-surface-secondary px-3 py-2 font-semibold text-ink">{children}</th>,
     td: ({ children }) => <td className="border-t border-line px-3 py-2 align-top">{children}</td>,
     blockquote: ({ children }) => (
       <blockquote className="border-l-4 border-line-strong pl-4 italic text-muted-strong">
         {children}
       </blockquote>
     ),
+    code: ({ children }) => (
+      <code className="rounded bg-surface-secondary px-1.5 py-0.5 font-mono text-[0.9em] text-ink">
+        {children}
+      </code>
+    ),
+    pre: ({ children }) => (
+      <pre className="my-6 max-w-full overflow-x-auto rounded-panel bg-navy p-4 text-sm text-white">
+        {children}
+      </pre>
+    ),
+    hr: () => <hr className="my-10 border-0 border-t border-line" />,
+    strong: ({ children }) => <strong className="font-semibold text-ink">{children}</strong>,
+    em: ({ children }) => <em className="italic">{children}</em>,
   };
 }

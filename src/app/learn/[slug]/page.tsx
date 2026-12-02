@@ -141,12 +141,12 @@ export default async function LearnArticlePage({ params }: PageProps) {
           />
         </div>
 
-        <div className="mx-auto mt-10 grid max-w-[984px] items-start gap-8 lg:grid-cols-[208px_minmax(0,720px)] lg:gap-12">
+        <div className="mx-auto mt-10 grid max-w-[984px] items-stretch gap-8 lg:grid-cols-[208px_minmax(0,720px)] lg:gap-12">
           <aside className="min-w-0">
             <ArticleTableOfContents entries={article.tableOfContents} />
           </aside>
           <article className="min-w-0">
-            <div className="text-[16px] leading-[1.75] text-muted-strong sm:text-[17px] [&_h2]:mt-12 [&_h2]:scroll-mt-28 [&_h2]:text-[24px] [&_h2]:font-semibold [&_h2]:tracking-[-0.02em] [&_h2]:text-navy sm:[&_h2]:text-[26px] lg:[&_h2]:text-[28px] [&_h3]:mt-9 [&_h3]:scroll-mt-28 [&_h3]:text-[20px] [&_h3]:font-semibold [&_h3]:tracking-[-0.015em] [&_h3]:text-ink sm:[&_h3]:text-[22px] [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_pre]:mt-5 [&_pre]:overflow-x-auto [&_pre]:rounded-panel [&_pre]:bg-navy [&_pre]:p-4 [&_pre]:text-sm [&_pre]:text-white [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:marker:text-navy">
+            <div className="text-[16px] leading-[1.75] text-ink sm:text-[17px] [&_h2]:mt-12 [&_h2]:text-[24px] sm:[&_h2]:text-[26px] lg:[&_h2]:text-[28px] [&_h3]:mt-9 [&_h3]:text-[20px] sm:[&_h3]:text-[22px] [&_li]:mt-2 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-5 [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:marker:text-navy">
               <Content components={components} />
             </div>
 
@@ -179,20 +179,24 @@ export default async function LearnArticlePage({ params }: PageProps) {
             <div className="mt-2">
               {related.map((item) => (
                 <article key={item.slug} className="grid grid-cols-[minmax(0,1fr)_40px] items-center border-t border-line py-5">
-                  <div>
+                  <Link
+                    href={`${LEARN_PATH}/${item.slug}`}
+                    aria-label={`Read article: ${item.title}`}
+                    className="group min-w-0 rounded-sm focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-4"
+                  >
                     <p className="text-xs font-semibold uppercase tracking-[0.12em] text-navy">{item.category}</p>
-                    <h3 className="mt-2 text-[20px] font-semibold text-ink sm:text-[22px]">
-                      <Link href={`${LEARN_PATH}/${item.slug}`} className="hover:text-navy">{item.title}</Link>
+                    <h3 className="mt-2 text-[20px] font-semibold text-ink group-hover:text-navy sm:text-[22px]">
+                      {item.title}
                     </h3>
                     <p className="mt-2 flex flex-wrap items-center gap-x-2 text-[12px] text-muted sm:text-[13px]">
                       <DifficultyIndicator level={item.level} />
                       <span aria-hidden="true">·</span>
                       <span>{item.readingTimeMinutes} min read</span>
                     </p>
-                  </div>
-                  <Link href={`${LEARN_PATH}/${item.slug}`} aria-label={`Read ${item.title}`} className="inline-flex size-10 items-center justify-center rounded-full text-navy hover:bg-hover">
-                    <span aria-hidden="true">→</span>
                   </Link>
+                  <span aria-hidden="true" className="inline-flex size-10 items-center justify-center rounded-full text-navy">
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </article>
               ))}
             </div>

@@ -38,18 +38,34 @@ builds cannot enable Learn through that mechanism.
 
 Metadata uses category/type text, a neutral difficulty bar, and reading time.
 KeyTakeaways use the secondary surface; EditorialNote uses a thin navy left border.
-Tables scroll inside a contained region. Figures preserve source aspect ratios through
-containment. Citations link to stable source entries.
+Tables scroll inside a contained region. Figures require intrinsic pixel dimensions and use
+responsive containment, preserving their aspect ratio without cropping. Citations link to
+stable source entries.
 
 ## Local visual preview
 
-The production registry must remain empty and Learn must remain disabled. For an isolated
-visual review, create temporary articles and assets outside the committed production
-configuration, then run the existing registry and Next development server:
+The committed production registry remains empty and Learn remains disabled. The fixture generator lives under `tests/fixtures/learn-preview`, not in production content. The following
+commands create a disposable Git worktree, copy fixture articles into that worktree, and
+generate temporary images only under its `public/learn/` directory. They do not modify this
+worktree or its registry/assets:
 
 ```bash
-LEARN_DEV_PREVIEW=true npm run dev
+PREVIEW_DIR="$(mktemp -d /tmp/debro-learn-preview.XXXXXX)"
+git worktree add --detach "$PREVIEW_DIR" HEAD
+ln -s "$PWD/node_modules" "$PREVIEW_DIR/node_modules"
+node "$PREVIEW_DIR/tests/fixtures/learn-preview/create-preview.mjs" "$PREVIEW_DIR"
+cd "$PREVIEW_DIR"
+npm run learn:registry
+LEARN_DEV_PREVIEW=true npm run dev -- --hostname 127.0.0.1 --port 3003
 ```
 
-Temporary content and assets must be removed before building or committing the final branch.
-No permanent fixture route or public fixture asset is part of Phase 2.
+Open `http://127.0.0.1:3003/learn` and
+`http://127.0.0.1:3003/learn/tokenized-assets-explained`. The long fixture includes headings,
+a nested TOC, a table, a portrait/landscape-capable technical figure, citations, policy and
+waitlist links, and two related summaries. Use the browser responsive inspector at 320, 375,
+390, 768, 1024, 1280 and 1440px, plus intermediate widths. Check the TOC while scrolling
+down and back up, and expand its native disclosure below 1024px.
+
+After stopping the dev server, remove the disposable worktree with
+`git worktree remove --force "$PREVIEW_DIR"`. No temporary article, generated asset or
+fixture route should be copied into the production worktree.

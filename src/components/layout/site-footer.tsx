@@ -1,13 +1,26 @@
-import { NAV_LINKS, WAITLIST_HREF, isLearnEnabled, LEARN_EDITORIAL_POLICY_PATH, LEARN_PATH } from "@/lib/site";
+import {
+  getContextualNavLinks,
+  WAITLIST_HREF,
+  isLearnEnabled,
+  LEARN_EDITORIAL_POLICY_PATH,
+  LEARN_PATH,
+} from "@/lib/site";
+import Link from "next/link";
 import Image from "next/image";
 
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/brand/logo";
 
-export function SiteFooter({ onLearnRoute = false }: { onLearnRoute?: boolean }) {
+export function SiteFooter({
+  onLearnRoute = false,
+  learnEnabled = isLearnEnabled(),
+}: {
+  onLearnRoute?: boolean;
+  learnEnabled?: boolean;
+}) {
   const year = new Date().getFullYear();
-  const learnEnabled = isLearnEnabled();
   const waitlistHref = onLearnRoute ? "/#waitlist" : WAITLIST_HREF;
+  const navLinks = getContextualNavLinks(onLearnRoute);
 
   return (
     <footer className="bg-navy text-white">
@@ -82,7 +95,7 @@ export function SiteFooter({ onLearnRoute = false }: { onLearnRoute?: boolean })
               Explore
             </h2>
             <ul className="mt-4 space-y-3">
-              {NAV_LINKS.map((link) => (
+              {navLinks.map((link) => (
                 <li key={link.href}>
                   <a
                     href={link.href}
@@ -92,19 +105,25 @@ export function SiteFooter({ onLearnRoute = false }: { onLearnRoute?: boolean })
                   </a>
                 </li>
               ))}
+              {learnEnabled && navLinks.every((link) => link.label !== "Learn") ? (
+                <li>
+                  <Link
+                    href={LEARN_PATH}
+                    className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white"
+                  >
+                    Learn
+                  </Link>
+                </li>
+              ) : null}
               {learnEnabled ? (
-                <>
-                  <li>
-                    <a href={LEARN_PATH} className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white">
-                      Learn
-                    </a>
-                  </li>
-                  <li>
-                    <a href={LEARN_EDITORIAL_POLICY_PATH} className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white">
-                      Editorial policy
-                    </a>
-                  </li>
-                </>
+                <li>
+                  <a
+                    href={LEARN_EDITORIAL_POLICY_PATH}
+                    className="text-sm text-white/70 transition-colors hover:text-white focus-visible:outline-white"
+                  >
+                    Editorial policy
+                  </a>
+                </li>
               ) : null}
               <li>
                 <a

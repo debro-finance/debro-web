@@ -61,7 +61,7 @@ This is educational content, not investment advice.
 
 ![A diagram of token structure](/learn/diagrams/example.webp)
 
-<Figure src="/learn/diagrams/example.webp" alt="A diagram of token structure" caption="Token structure" />
+<Figure src="/learn/diagrams/example.webp" alt="A diagram of token structure" width="1200" height="800" caption="Token structure" />
 
 <Citation source="example-source" />
 
@@ -167,7 +167,7 @@ This is educational content, not investment advice.
     );
     expect(
       messages(
-        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Alt" />`,
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Alt" width="1200" height="800" />`,
         { published: false },
       ),
     ).toEqual(
@@ -244,7 +244,7 @@ This is educational content, not investment advice.
   it("rejects duplicate and whitespace-only Figure properties", () => {
     expect(
       messages(
-        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" src="/learn/diagrams/example.webp" alt="Example diagram" />`,
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" src="/learn/diagrams/example.webp" alt="Example diagram" width="1200" height="800" />`,
       ),
     ).toEqual(
       expect.arrayContaining([expect.stringContaining("Duplicate JSX property")]),
@@ -257,6 +257,29 @@ This is educational content, not investment advice.
         expect.stringContaining("requires a static alt"),
       ]),
     );
+  });
+
+  it("requires safe positive intrinsic dimensions for Figures", () => {
+    expect(
+      messages(
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Example diagram" width="0" height="800" />`,
+      ),
+    ).toEqual(expect.arrayContaining([expect.stringContaining("positive integer width")]));
+    expect(
+      messages(
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Example diagram" width="12000" height="800" />`,
+      ),
+    ).toEqual(expect.arrayContaining([expect.stringContaining("positive integer width")]));
+    expect(
+      messages(
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Example diagram" width="720" height="0" />`,
+      ),
+    ).toEqual(expect.arrayContaining([expect.stringContaining("positive integer height")]));
+    expect(
+      messages(
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" alt="Example diagram" width={720} height="420" />`,
+      ),
+    ).toEqual(expect.arrayContaining([expect.stringContaining("static string")]));
   });
 
   it("accepts canonical absolute links and rejects ambiguous or malformed links", () => {

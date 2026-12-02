@@ -45,27 +45,42 @@ export function ArticleTableOfContents({
     const headings = entries
       .map((entry) => document.getElementById(entry.id))
       .filter((heading): heading is HTMLElement => Boolean(heading));
+    let frame = 0;
 
-    const observer = new IntersectionObserver(
-      (observed) => {
-        const visible = observed
-          .filter((entry) => entry.isIntersecting)
-          .sort((left, right) => left.boundingClientRect.top - right.boundingClientRect.top)[0];
-        if (visible) setActiveId(visible.target.id);
-      },
-      { rootMargin: "-96px 0px -65% 0px", threshold: 0 },
-    );
+    function updateActiveHeading() {
+      frame = 0;
+      const stickyOffset = 112;
+      let active = headings[0];
 
-    headings.forEach((heading) => observer.observe(heading));
-    return () => observer.disconnect();
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > stickyOffset) break;
+        active = heading;
+      }
+
+      if (active) setActiveId(active.id);
+    }
+
+    function scheduleUpdate() {
+      if (!frame) frame = window.requestAnimationFrame(updateActiveHeading);
+    }
+
+    updateActiveHeading();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate);
+
+    return () => {
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, [entries]);
 
   if (entries.length === 0) return null;
 
   return (
     <>
-      <nav aria-labelledby="article-toc-desktop" className="hidden lg:block">
-        <div className="sticky top-28">
+      <nav aria-labelledby="article-toc-desktop" className="hidden h-full lg:block">
+        <div className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain pb-2">
           <h2
             id="article-toc-desktop"
             className="text-xs font-semibold uppercase tracking-[0.16em] text-muted"

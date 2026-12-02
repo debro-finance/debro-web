@@ -17,7 +17,7 @@ export function CopyArticleLink({ url }: { url: string }) {
       if (timer.current) clearTimeout(timer.current);
       timer.current = setTimeout(() => setFeedback(""), 2000);
     } catch {
-      setFeedback("");
+      setFeedback("Unable to copy link. Copy the page URL manually.");
     }
   }
 
