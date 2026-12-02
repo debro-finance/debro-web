@@ -1,0 +1,165 @@
+Some tokenized stocks allow investors to benefit economically from dividends paid by the underlying company. However, this does not necessarily mean receiving cash or stablecoins in a digital wallet.
+
+Depending on the structure of the instrument, dividends may be distributed directly, automatically reinvested, reflected in the value of each token, or excluded from the investor's economic exposure.
+
+Understanding how these mechanisms work is important when comparing traditional and tokenized investments.
+
+## What is a dividend?
+
+A dividend is a distribution made by a company to its eligible shareholders, typically in cash.
+
+Companies may distribute part of their earnings to shareholders rather than retaining all of those earnings within the business.
+
+Not every company pays dividends. Those that do may increase, reduce, suspend, or discontinue their payments over time. <Citation source="stocks" />
+
+For example, if a company declares a dividend of $2 per share and an eligible investor holds 10 shares, the investor would receive $20 before applicable taxes and deductions.
+
+That investor may keep the cash or use it to purchase additional shares through a dividend reinvestment arrangement.
+
+## How do dividends work with tokenized stocks?
+
+The treatment of dividends depends on what the tokenized instrument represents.
+
+An issuer-sponsored tokenized share may carry dividend rights associated with the underlying equity security.
+
+However, a third-party instrument linked to a stock does not necessarily grant the holder the same rights as a traditional shareholder. <Citation source="sec-tokenized-securities" />
+
+In a collateral-backed structure, the custodian may receive dividends from the underlying shares. The token issuer then handles their economic benefit according to the instrument's contractual terms.
+
+There are several possible approaches to handling income and representing the resulting exposure.
+
+### Direct distributions
+
+Some instruments may distribute income directly to eligible token holders.
+
+Depending on the product, payments could be made in cash, stablecoins, or another supported settlement asset.
+
+The payment schedule, eligibility requirements, and deductions depend on the specific instrument.
+
+### Automatic reinvestment
+
+Instead of distributing income, an issuer may use dividends to acquire additional shares of the underlying company.
+
+This increases the amount of underlying equity exposure represented by the investment.
+
+The investor receives the economic benefit of the reinvestment rather than a separate cash payment.
+
+### Adjustments to token value
+
+A product can represent reinvested dividends through different accounting methods. For example, an investor may continue holding the same number of tokens while each token represents exposure to a larger quantity of underlying shares. Alternatively, a compatible application may show an adjusted token balance.
+
+Other instruments may track only price movements and exclude some or all distributions.
+
+The product documentation determines which approach applies. Reinvestment and the accounting method used to represent it are distinct concepts.
+
+## A simplified example of dividend reinvestment
+
+Imagine an investor holds exposure to 10 shares of a company trading at $100 per share.
+
+The company declares a dividend of $2 per share.
+
+For this example, assume that the share price adjusts to $98 after the stock begins trading without entitlement to the upcoming dividend, and that there are no other market movements, taxes, or fees.
+
+The total dividend attributable to the position is $20.
+
+If the dividend is reinvested at $98 per share, it purchases approximately 0.2041 additional shares.
+
+| | Before dividend | After reinvestment |
+| --- | ---: | ---: |
+| Share exposure | 10 | 10.2041 |
+| Price per share | $100 | $98 |
+| Position value | $1,000 | ~$1,000 |
+| Separate cash payment | — | $0 |
+
+The investor now has greater exposure to the underlying shares, even though the immediate theoretical value of the position has not increased.
+
+This is a hypothetical illustration. Actual prices, reinvestment timing, taxes, fees, and market conditions may produce different results.
+
+<Figure src="/learn/diagrams/dividend-distribution-vs-reinvestment.svg" alt="Ten shares initially worth 1,000 dollars generate a 20-dollar dividend. Cash distribution leaves 980 dollars in shares and 20 dollars in cash; reinvestment gives approximately 10.2041 shares worth 1,000 dollars." width="600" height="624" caption="Hypothetical example assuming a share price adjustment from $100 to $98 and reinvestment at $98. Excludes taxes, fees and other market movements. Not actual market data." />
+
+<EditorialNote title="Important to understand">
+
+Dividends are part of an investment's total return. They are not automatically an additional gain on top of an unchanged share price.
+
+</EditorialNote>
+
+## How do xStocks handle dividends?
+
+xStocks provides an example of automatic dividend reinvestment in tokenized equity markets.
+
+According to its official documentation, dividends received on underlying shares are reinvested after applicable withholding taxes. The resulting increase in underlying equity exposure is reflected through an on-chain multiplier. <Citation source="xstocks-dividends" />
+
+On Solana, xStocks uses a feature of the Token-2022 standard called Scaled UI Amount.
+
+This feature allows applications to calculate an adjusted token balance using a multiplier without changing the underlying recorded token quantity. <Citation source="xstocks-multiplier" /> <Citation source="solana-scaled-ui" />
+
+For example, if an investor has an unscaled balance of 10 tokens and the applicable multiplier changes from 1.00 to 1.02, a compatible application would display an adjusted balance of 10.2 tokens.
+
+The adjustment reflects a change in the economic exposure represented by the position, rather than a separate cash transfer to the investor's wallet.
+
+Applications must correctly account for these adjustments when displaying balances and position values. <Citation source="solana-integration" />
+
+This mechanism is specific to the relevant product and blockchain implementation.
+
+## Do all tokenized stocks handle dividends the same way?
+
+No. Dividend treatment varies depending on the issuer, product structure, and underlying infrastructure.
+
+Other issuers may also reinvest dividends, adjust the economic exposure represented by each token, or use different distribution mechanisms. <Citation source="other-issuer-dividends" />
+
+Investors should consult the relevant product documentation rather than assume that all tokenized stocks follow the same approach.
+
+## When are token holders entitled to dividend-related benefits?
+
+In traditional equity markets, companies establish dates that determine which shareholders are eligible to receive a declared dividend.
+
+These include the record date, ex-dividend date, and payment date. Under typical U.S. market rules, purchasing a traditional share on or after its ex-dividend date means the buyer is not entitled to the upcoming distribution, although exceptions apply. <Citation source="ex-dividend-dates" />
+
+Tokenized instruments may use their own procedures for reflecting these events.
+
+An issuer might specify when a multiplier changes, when a reinvestment becomes effective, or when an adjustment is incorporated into the instrument's value.
+
+The availability of blockchain transfers outside traditional market hours does not change the underlying company's dividend schedule.
+
+Buying a token shortly before a corporate action also does not guarantee an additional investment return.
+
+## Are tokenized stock dividends subject to taxes?
+
+Potentially, yes.
+
+Taxes may apply when dividends are received on underlying securities, when income is attributed to investors, or when an instrument is sold or redeemed.
+
+Applicable withholding taxes may reduce the amount available for reinvestment, as the xStocks dividend documentation notes. <Citation source="xstocks-dividends" />
+
+Automatic reinvestment does not necessarily eliminate tax obligations.
+
+Tax treatment depends on the instrument's legal structure, the relevant jurisdictions, and the investor's individual circumstances. This article does not establish the tax treatment of any individual instrument or investor.
+
+## What should investors understand about tokenized dividends?
+
+Before evaluating a tokenized stock, it is useful to understand:
+
+- Whether the instrument includes dividend-related economic exposure.
+- Whether income is distributed or reinvested.
+- How reinvestment affects token balances or token value.
+- Which taxes, fees, and deductions may apply.
+- When corporate action adjustments become effective.
+- Whether the wallet or trading platform correctly displays those adjustments.
+
+These details should be established through the issuer's current product documentation.
+
+For more background, see [What Are Tokenized Stocks?](/learn/what-are-tokenized-stocks) and [Tokenized Stocks vs. Traditional Stocks: What Do You Actually Own?](/learn/tokenized-stocks-vs-traditional-stocks).
+
+<KeyTakeaways>
+
+- Tokenized stocks may provide economic exposure to dividends without paying cash directly to token holders.
+- Dividend treatment depends on the instrument's legal and contractual structure.
+- Some issuers automatically reinvest dividends and adjust displayed balances or per-token exposure.
+- Reinvestment does not eliminate market risk or guarantee additional returns.
+- Taxes, fees, and product-specific conditions may affect the outcome.
+
+</KeyTakeaways>
+
+Understanding how dividends are handled provides a more complete picture of what a tokenized investment represents.
+
+**Editorial disclosure:** DeBro is developing integrations involving xStocks. References to individual providers are included for educational purposes and do not constitute endorsements or investment recommendations.

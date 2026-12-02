@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "tokenized-stocks-vs-traditional-stocks",
+  "title": "Tokenized Stocks vs. Traditional Stocks: What Do You Actually Own?",
+  "description": "Understand what you actually own when investing in tokenized stocks, including differences in ownership, shareholder rights, custody, and risks.",
+  "category": "Tokenized Assets",
+  "type": "Comparison",
+  "level": "Intermediate",
+  "author": "DeBro Editorial",
+  "status": "draft",
+  "publishedAt": null,
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/tokenized-stocks-vs-traditional-stocks.webp",
+    "alt": "A paper equity certificate and a separate navy digital instrument on layered platforms against a light technical grid."
+  },
+  "ogImage": "/learn/og/tokenized-stocks-vs-traditional-stocks.png",
+  "relatedArticles": [
+    "what-are-tokenized-stocks",
+    "do-tokenized-stocks-pay-dividends"
+  ],
+  "sources": [
+    {
+      "id": "stocks",
+      "title": "Stocks - FAQs",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "holding-securities",
+      "title": "Holding Your Securities — Get the Facts",
+      "publisher": "U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/files/investor/pubs/holdsec.htm",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "sec-tokenized-securities",
+      "title": "Statement on Tokenized Securities",
+      "publisher": "Staff of the U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "crypto-custody",
+      "title": "Crypto Asset Custody Basics for Retail Investors – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-legal",
+      "title": "Product Legal Overview",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/docs/product-legal-overview",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "backed-legal",
+      "title": "Legal Documentation",
+      "publisher": "Backed Assets (JE) Limited",
+      "url": "https://assets.backed.fi/legal-documentation",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-how",
+      "title": "How xStocks Work",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/docs/how-xstocks-work",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "bis-tokenisation",
+      "title": "Tokenisation in the context of money and other assets: concepts and implications for central banks",
+      "publisher": "BIS / CPMI",
+      "url": "https://www.bis.org/publications/tokenisation-context-money-and-other-assets-concepts-and-implications-central-banks",
+      "accessedAt": "2026-12-02"
+    }
+  ]
+}

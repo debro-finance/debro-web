@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "slug": "what-are-tokenized-stocks",
+  "title": "What Are Tokenized Stocks?",
+  "description": "Learn what tokenized stocks are, how they work, how they differ from traditional shares, and what investors should understand about their risks.",
+  "category": "Tokenized Assets",
+  "type": "Explainer",
+  "level": "Beginner",
+  "author": "DeBro Editorial",
+  "status": "draft",
+  "publishedAt": null,
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/what-are-tokenized-stocks.webp",
+    "alt": "An engraved stock certificate floating above layered digital plates on a navy technical grid."
+  },
+  "ogImage": "/learn/og/what-are-tokenized-stocks.png",
+  "relatedArticles": [
+    "tokenized-stocks-vs-traditional-stocks",
+    "do-tokenized-stocks-pay-dividends"
+  ],
+  "sources": [
+    {
+      "id": "stocks",
+      "title": "Stocks - FAQs",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "sec-tokenized-securities",
+      "title": "Statement on Tokenized Securities",
+      "publisher": "Staff of the U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-legal",
+      "title": "Product Legal Overview",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/docs/product-legal-overview",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "fractional-shares",
+      "title": "Fractional Share Investing – Buying a Slice Instead of the Whole Share",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/fractional-share-investing-buying-slice-instead-whole-share",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-how",
+      "title": "How xStocks Work",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/docs/how-xstocks-work",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "crypto-custody",
+      "title": "Crypto Asset Custody Basics for Retail Investors – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/crypto-asset-custody-basics-retail-investors-investor-bulletin-0",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "bis-tokenisation",
+      "title": "Tokenisation in the context of money and other assets: concepts and implications for central banks",
+      "publisher": "BIS / CPMI",
+      "url": "https://www.bis.org/publications/tokenisation-context-money-and-other-assets-concepts-and-implications-central-banks",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "fsb-tokenisation",
+      "title": "The Financial Stability Implications of Tokenisation",
+      "publisher": "Financial Stability Board",
+      "url": "https://www.fsb.org/2024/10/the-financial-stability-implications-of-tokenisation/",
+      "accessedAt": "2026-12-02"
+    }
+  ]
+}
