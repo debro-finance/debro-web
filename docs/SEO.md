@@ -19,11 +19,20 @@ Implemented:
 - JSON-LD `Organization` and `WebSite` with only name, URL, logo, language and description. No address, social profiles, ratings or offers.
 - The owner-provided Waitlist Privacy notice is implemented at `/waitlist-privacy` and linked from the waitlist form and footer. Its page metadata has a dedicated title, description and canonical path. The confirmed contact `privacy@debro.finance` is preserved; see `AGENTS.md`. This does not imply formal legal approval; responsible-entity, provider/analytics disclosures, legal review and deletion/backup operations remain owner requirements. See `docs/PRIVACY-DRAFT.md`.
 
+## Learn metadata and discovery
+The Phase 1 Learn foundation extends the existing SEO builders; it does not introduce a parallel metadata system.
+- Learn routes are not publicly linked or enabled in Phase 1. When disabled, every Learn route returns `404`, Learn metadata is non-indexable and no Learn URL appears in the sitemap.
+- `/learn`, `/learn/editorial-policy` and `/learn/<slug>` use dedicated titles, descriptions, canonical paths and Open Graph/Twitter fields. Article metadata adds publication/update times and overrides homepage sharing fields.
+- Structured data adds `Article` and `BreadcrumbList` to the existing `Organization` + `WebSite` graph.
+- Learn routes and published article URLs enter `sitemap.xml` only when Learn is enabled **and** `isIndexable()` is true. Drafts and the RSS feed are never listed.
+- `/learn/rss.xml` is served only when Learn is enabled **and** the site is indexable. It contains published articles only, escapes XML values and includes publication dates.
+- Article canonical URLs use the configured `NEXT_PUBLIC_SITE_URL` origin. Preview and unapproved deployments remain `noindex, nofollow`.
+
 ## Technical quality
 - All landing content is server-rendered and crawlable; interactive islands are the mobile menu and form only.
 - One self-hosted variable font file preloaded by `next/font`, SVG logos and CSS-only hero composition.
 - No external image, font or analytics dependencies beyond the owner-connected Vercel integration.
-- Automated checks in `tests/unit/seo.test.ts` cover metadata copy, canonical origin, robots/sitemap behavior, structured data and indexing gates. `tests/unit/content.test.ts` guards the investing-first hierarchy and keeps wallet/Solana detail in the FAQ.
+- Automated checks in `tests/unit/seo.test.ts` cover metadata copy, canonical origin, robots/sitemap behavior, structured data and indexing gates. `tests/unit/content.test.ts` guards the investing-first hierarchy and keeps wallet/Solana detail in the FAQ. `tests/unit/learn/` covers Learn schema, registry, MDX security, headings, reading time, RSS, sitemap and public-exposure guards.
 - Live checks (dev/preview vs approved Production) are recorded in `docs/QA.md`.
 
 ## Vercel Analytics
@@ -53,3 +62,5 @@ Non-indexable prelaunch production deployments may intentionally fail the “pag
 - [ ] `SITE_INDEXABLE=true` enabled only after approval.
 - [ ] Search Console verification if/when configured.
 - [ ] Mobile Core Web Vitals reviewed on the deployed production domain.
+- [ ] Learn public entry point and editorial review approved before `LEARN_RELEASE_READY` changes.
+- [ ] Learn sitemap and RSS verified only on an approved, indexable production deployment.
