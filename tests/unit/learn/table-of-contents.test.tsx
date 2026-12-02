@@ -1,10 +1,14 @@
 import { describe, expect, it } from "vitest";
+import { evaluate } from "@mdx-js/mdx";
+import * as jsxRuntime from "react/jsx-runtime";
+import { renderToStaticMarkup } from "react-dom/server";
 
 import { parseLearnMdx } from "@/lib/learn/mdx";
 import {
   extractTableOfContents,
   getRenderedHeading,
   parseHeadingText,
+  reactNodeToText,
   slugifyHeadingText,
 } from "@/lib/learn/table-of-contents";
 
@@ -90,5 +94,42 @@ More text.
         expect.stringContaining("does not produce a usable anchor"),
       ]),
     );
+  });
+
+  it("matches AST TOC entries to headings in compiled rendered HTML", async () => {
+    const source = `## Plain &amp; *emphasis* and **strong**
+
+Text.
+
+### \`Code\` [link](https://example.com)   with   repeated  whitespace
+
+More.
+`;
+    const tree = parseLearnMdx(source);
+    const toc = extractTableOfContents(tree);
+    const { default: Content } = await evaluate(source, {
+      ...jsxRuntime,
+      remarkPlugins: [],
+    });
+    const html = renderToStaticMarkup(
+      // The heading component mirrors production and computes the ID from rendered children.
+      <Content
+        components={{
+          h2: ({ children }) => {
+            const heading = getRenderedHeading(reactNodeToText(children));
+            return <h2 id={heading.id}>{children}</h2>;
+          },
+          h3: ({ children }) => {
+            const heading = getRenderedHeading(reactNodeToText(children));
+            return <h3 id={heading.id}>{children}</h3>;
+          },
+        }}
+      />,
+    );
+
+    expect(toc.issues).toEqual([]);
+    for (const entry of toc.entries) {
+      expect(html).toContain(`id="${entry.id}"`);
+    }
   });
 });

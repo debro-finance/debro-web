@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import {
@@ -188,8 +188,8 @@ describe("Learn article registry", () => {
     expect(captureIssues()).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          field: "link",
-          message: expect.stringContaining("does not resolve"),
+          field: "href",
+          message: expect.stringContaining("malformed percent encoding"),
         }),
       ]),
     );
@@ -384,6 +384,88 @@ describe("Learn article registry", () => {
         expect.objectContaining({
           field: "registry",
           message: expect.stringContaining("unpublished or unknown"),
+        }),
+      ]),
+    );
+  });
+
+  it("rejects unsupported routes and accepts known institutional routes", () => {
+    fixture.writeArticle({
+      metadata: published("link-policy", "2026-11-01"),
+      content: `${DEFAULT_FIXTURE_CONTENT}\n\n[Policy](/learn/editorial-policy)\n[FAQ](/#faq)\n[Privacy](/waitlist-privacy)\n`,
+    });
+    expect(registry().getPublishedArticleBySlug("link-policy")).not.toBeNull();
+
+    fixture.cleanup();
+    fixture = createLearnFixture();
+    fixture.writeArticle({
+      metadata: published("unsupported-route", "2026-11-01"),
+      content: `${DEFAULT_FIXTURE_CONTENT}\n\n[Unsupported](/products)\n[Extra Learn path](/learn/editorial-policy/extra)\n`,
+    });
+    expect(captureIssues()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          field: "link",
+          message: expect.stringContaining("unsupported institutional route"),
+        }),
+        expect.objectContaining({
+          field: "link",
+          message: expect.stringContaining("does not match a supported route"),
+        }),
+      ]),
+    );
+  });
+
+  it("rejects symlinks and unreferenced public Learn assets", () => {
+    fixture.writeArticle({
+      metadata: published("asset-policy", "2026-11-01"),
+      content: DEFAULT_FIXTURE_CONTENT,
+    });
+
+    const outside = `${fixture.root}/outside.txt`;
+    writeFileSync(outside, "outside", "utf8");
+    symlinkSync(outside, `${fixture.publicRoot}/learn/diagrams/leaked.webp`);
+
+    const issues = captureIssues();
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          message: expect.stringContaining("symbolic links"),
+        }),
+      ]),
+    );
+  });
+
+  it("rejects extra, malformed, and draft registry content exactly", () => {
+    fixture.writeArticle({ metadata: published("published-article", "2026-11-01") });
+    fixture.writeArticle({ metadata: draftMetadata() });
+    writeFileSync(
+      fixture.generatedRegistryPath,
+      "export const unexpected = true;\n",
+      "utf8",
+    );
+
+    let issues: LearnIssue[] = [];
+    try {
+      createLearnRegistry({
+        contentRoot: fixture.contentRoot,
+        publicRoot: fixture.publicRoot,
+        generatedRegistryPath: fixture.generatedRegistryPath,
+        checkGeneratedRegistry: true,
+        now: FIXTURE_NOW,
+      });
+    } catch (error) {
+      if (error instanceof LearnContentValidationError) {
+        issues = error.issues;
+      } else {
+        throw error;
+      }
+    }
+    expect(issues).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          field: "registry",
+          message: expect.stringContaining("does not exactly match"),
         }),
       ]),
     );

@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { validateLearnMdx, type MdxValidationOptions } from "@/lib/learn/mdx";
 import {
@@ -28,6 +28,7 @@ beforeEach(() => {
 
 afterEach(() => {
   fixture.cleanup();
+  vi.unstubAllEnvs();
 });
 
 function messages(content: string, overrides: Partial<MdxValidationOptions> = {}) {
@@ -170,7 +171,7 @@ This is educational content, not investment advice.
         { published: false },
       ),
     ).toEqual(
-      expect.arrayContaining([expect.stringContaining("Draft Figure images")]),
+      expect.arrayContaining([expect.stringContaining("Draft article images")]),
     );
   });
 
@@ -219,5 +220,59 @@ This is educational content, not investment advice.
     expect(messages(`\`\`\`ts\nconst hidden = true;\n\`\`\``)).toEqual(
       expect.arrayContaining([expect.stringContaining("readable editorial content")]),
     );
+  });
+
+  it("rejects reference-style links and images", () => {
+    expect(
+      messages(`## Heading\n\n![Diagram][diagram]\n\n[diagram]: /learn/diagrams/example.webp`),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("Reference-style images"),
+        expect.stringContaining("Reference definitions"),
+      ]),
+    );
+    expect(
+      messages(`## Heading\n\n[Editorial policy][policy]\n\n[policy]: /learn/editorial-policy`),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("Reference-style links"),
+        expect.stringContaining("Reference definitions"),
+      ]),
+    );
+  });
+
+  it("rejects duplicate and whitespace-only Figure properties", () => {
+    expect(
+      messages(
+        `## Heading\n\n<Figure src="/learn/diagrams/example.webp" src="/learn/diagrams/example.webp" alt="Example diagram" />`,
+      ),
+    ).toEqual(
+      expect.arrayContaining([expect.stringContaining("Duplicate JSX property")]),
+    );
+    expect(
+      messages(`## Heading\n\n<Figure src="   " alt="   " />`),
+    ).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining("requires a static src"),
+        expect.stringContaining("requires a static alt"),
+      ]),
+    );
+  });
+
+  it("accepts canonical absolute links and rejects ambiguous or malformed links", () => {
+    vi.stubEnv("NEXT_PUBLIC_SITE_URL", "https://learn.debro.finance");
+    expect(
+      messages(
+        `## Heading\n\n[Policy](https://learn.debro.finance/learn/editorial-policy)\n[FAQ](https://learn.debro.finance/#faq)\n[Waitlist](/waitlist-privacy)`,
+      ),
+    ).toEqual([]);
+    for (const link of [
+      "[bad](//evil.example/path)",
+      "[bad](/\\\\evil.example\\\\image)",
+      "[bad](/%2e%2e/secret)",
+    ]) {
+      expect(messages(`## Heading\n\n${link}`)).not.toEqual([]);
+    }
+    vi.unstubAllEnvs();
   });
 });

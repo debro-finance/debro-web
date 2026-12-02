@@ -1,5 +1,3 @@
-import { existsSync, statSync } from "node:fs";
-import path from "node:path";
 import type { Link, Root } from "mdast";
 import type {
   MdxJsxAttribute,
@@ -13,10 +11,11 @@ import remarkParse from "remark-parse";
 import { visit } from "unist-util-visit";
 
 import {
-  isSafeLearnAssetPath,
   type LearnIssue,
   type LearnSource,
 } from "./schema";
+import { validateLearnAssetReference } from "./assets";
+import { getSiteUrl } from "../site";
 import { countReadableWords, calculateReadingTime } from "./reading-time";
 import {
   extractTableOfContents,
@@ -51,6 +50,7 @@ export type MdxValidationResult = {
   wordCount: number;
   internalLinks: InternalLearnLink[];
   citationSourceIds: string[];
+  imageSources: string[];
   issues: LearnIssue[];
 };
 
@@ -94,6 +94,19 @@ function isExternalScheme(value: string): boolean {
   return /^[a-zA-Z][a-zA-Z\d+.-]*:/.test(value);
 }
 
+function hasControlOrBackslash(value: string): boolean {
+  return /[\u0000-\u001f\u007f\\]/.test(value);
+}
+
+function hasMalformedPercentEncoding(value: string): boolean {
+  try {
+    decodeURIComponent(value);
+    return /%(?![0-9a-fA-F]{2})/.test(value);
+  } catch {
+    return true;
+  }
+}
+
 function validateLinkUrl(
   href: string,
   options: MdxValidationOptions,
@@ -106,17 +119,70 @@ function validateLinkUrl(
     return issue(options, "Links must include a destination.", line, "href");
   }
 
+  if (value !== href || hasControlOrBackslash(value)) {
+    return issue(
+      options,
+      "Links must not contain backslashes, control characters, or surrounding whitespace.",
+      line,
+      "href",
+    );
+  }
+
+  if (hasMalformedPercentEncoding(value)) {
+    return issue(options, "Link destination contains malformed percent encoding.", line, "href");
+  }
+
   if (value.startsWith("//")) {
     return issue(options, "Protocol-relative URLs are not allowed.", line, "href");
   }
 
   if (value.startsWith("#")) {
+    let anchor: string;
+    try {
+      anchor = decodeURIComponent(value.slice(1));
+    } catch {
+      return issue(options, "Invalid link URL fragment.", line, "href");
+    }
+    if (!anchor || /[\u0000-\u001f\u007f]/.test(anchor)) {
+      return issue(options, "Invalid link URL fragment.", line, "href");
+    }
     internalLinks.push({ href: value, line });
     return undefined;
   }
 
   if (value.startsWith("/")) {
-    internalLinks.push({ href: value, line });
+    let rawDecodedPath: string;
+    try {
+      rawDecodedPath = decodeURIComponent(value.split(/[?#]/, 1)[0] ?? value);
+    } catch {
+      return issue(options, "Invalid link URL path.", line, "href");
+    }
+    if (rawDecodedPath.split("/").filter(Boolean).some((segment) => segment === "." || segment === "..")) {
+      return issue(options, "Internal paths must not contain dot segments.", line, "href");
+    }
+    let parsed: URL;
+    try {
+      parsed = new URL(value, getSiteUrl());
+    } catch {
+      return issue(options, `Invalid link URL "${value}".`, line, "href");
+    }
+    if (parsed.origin !== new URL(getSiteUrl()).origin) {
+      return issue(options, "Protocol-relative URLs are not allowed.", line, "href");
+    }
+    const decodedPath = decodeURIComponent(parsed.pathname);
+    if (decodedPath !== parsed.pathname || decodedPath.includes("\\")) {
+      if (/%(?:0|1)/i.test(value)) {
+        return issue(options, "Internal paths must not contain control characters.", line, "href");
+      }
+    }
+    const segments = decodedPath.split("/").filter(Boolean);
+    if (segments.includes(".") || segments.includes("..")) {
+      return issue(options, "Internal paths must not contain dot segments.", line, "href");
+    }
+    internalLinks.push({
+      href: `${parsed.pathname}${parsed.search}${parsed.hash}`,
+      line,
+    });
     return undefined;
   }
 
@@ -137,6 +203,19 @@ function validateLinkUrl(
       );
     }
 
+    if (["https:", "http:"].includes(url.protocol)) {
+      if (!url.hostname || url.username || url.password) {
+        return issue(options, `Invalid link URL "${value}".`, line, "href");
+      }
+      if (url.origin === new URL(getSiteUrl()).origin) {
+        internalLinks.push({
+          href: `${url.pathname}${url.search}${url.hash}`,
+          line,
+        });
+        return undefined;
+      }
+    }
+
     return undefined;
   }
 
@@ -153,54 +232,17 @@ function validateImage(
   alt: string | null | undefined,
   options: MdxValidationOptions,
   line: number | undefined,
-): LearnIssue | undefined {
-  if (!src) {
-    return issue(options, "Images must include a source.", line, "src");
-  }
-
-  if (!alt || alt.trim().length === 0) {
-    return issue(options, "Images must include alternative text.", line, "alt");
-  }
-
-  if (
-    !isSafeLearnAssetPath(src, "diagram") &&
-    !isSafeLearnAssetPath(src, "cover")
-  ) {
-    return issue(
-      options,
-      "Article images must be local files under /learn/diagrams/ or /learn/covers/.",
-      line,
-      "src",
-    );
-  }
-
-  const publicPath = path.resolve(options.publicRoot, `.${src}`);
-  const publicRoot = path.resolve(options.publicRoot);
-  const insidePublicRoot = publicPath.startsWith(`${publicRoot}${path.sep}`);
-  const exists =
-    insidePublicRoot &&
-    existsSync(/* turbopackIgnore: true */ publicPath) &&
-    statSync(/* turbopackIgnore: true */ publicPath).isFile();
-
-  if (options.published && !exists) {
-    return issue(
-      options,
-      `Published article image does not exist: ${src}`,
-      line,
-      "src",
-    );
-  }
-
-  if (!options.published && exists) {
-    return issue(
-      options,
-      "Draft article images must not be publicly served. Remove the public asset until the article is published.",
-      line,
-      "src",
-    );
-  }
-
-  return undefined;
+): LearnIssue[] {
+  return validateLearnAssetReference(src, alt, {
+    article: options.articleSlug,
+    file: options.file,
+    field: "src",
+    line,
+    publicRoot: options.publicRoot,
+    published: options.published,
+    allowedKinds: ["diagram", "cover"],
+    requireAlt: true,
+  });
 }
 
 function isAllowedComponent(name: string | null | undefined): name is LearnEditorialComponent {
@@ -214,6 +256,7 @@ function validateComponent(
   node: MdxJsxFlowElement | MdxJsxTextElement,
   options: MdxValidationOptions,
   citationSourceIds: string[],
+  imageSources: string[],
 ): LearnIssue[] {
   const issues: LearnIssue[] = [];
   const line = getLine(node);
@@ -233,6 +276,7 @@ function validateComponent(
 
   const allowedProperties = COMPONENT_PROPERTIES[name];
   const values = new Map<string, string>();
+  const duplicateProperties = new Set<string>();
 
   for (const attribute of node.attributes) {
     if (attribute.type === "mdxJsxExpressionAttribute") {
@@ -279,58 +323,59 @@ function validateComponent(
       continue;
     }
 
+    if (values.has(jsxAttribute.name)) {
+      duplicateProperties.add(jsxAttribute.name);
+    }
     values.set(jsxAttribute.name, jsxAttribute.value);
   }
 
+  for (const propertyName of duplicateProperties) {
+    issues.push(
+      issue(
+        options,
+        `Duplicate JSX property "${propertyName}" is not allowed on <${name}>.`,
+        line,
+        "component",
+      ),
+    );
+  }
+
   if (name === "Figure") {
-    const src = values.get("src");
-    const alt = values.get("alt");
-    if (!src) {
+    const rawSrc = values.get("src");
+    const rawAlt = values.get("alt");
+    if (!rawSrc || rawSrc.trim() === "") {
       issues.push(issue(options, "Figure requires a static src property.", line, "Figure.src"));
     }
-    if (!alt) {
+    if (!rawAlt || rawAlt.trim() === "") {
       issues.push(issue(options, "Figure requires a static alt property.", line, "Figure.alt"));
     }
-    if (src && !isSafeLearnAssetPath(src, "diagram") && !isSafeLearnAssetPath(src, "cover")) {
+    if (rawSrc && rawAlt) {
+      imageSources.push(rawSrc);
       issues.push(
-        issue(
-          options,
-          "Figure src must be a local file under /learn/diagrams/ or /learn/covers/.",
+        ...validateLearnAssetReference(rawSrc, rawAlt, {
+          article: options.articleSlug,
+          file: options.file,
+          field: "Figure.src",
           line,
-          "Figure.src",
-        ),
+          publicRoot: options.publicRoot,
+          published: options.published,
+          allowedKinds: ["diagram", "cover"],
+          requireAlt: true,
+        }),
       );
-    }
-    if (src && options.published) {
-      const publicPath = path.resolve(options.publicRoot, `.${src}`);
-      const publicRoot = path.resolve(options.publicRoot);
-      if (
-        !publicPath.startsWith(`${publicRoot}${path.sep}`) ||
-        !existsSync(/* turbopackIgnore: true */ publicPath) ||
-        !statSync(/* turbopackIgnore: true */ publicPath).isFile()
-      ) {
-        issues.push(
-          issue(options, `Published Figure image does not exist: ${src}`, line, "Figure.src"),
-        );
-      }
-    }
-    if (src && !options.published) {
-      const publicPath = path.resolve(options.publicRoot, `.${src}`);
-      const publicRoot = path.resolve(options.publicRoot);
-      if (
-        publicPath.startsWith(`${publicRoot}${path.sep}`) &&
-        existsSync(/* turbopackIgnore: true */ publicPath) &&
-        statSync(/* turbopackIgnore: true */ publicPath).isFile()
-      ) {
-        issues.push(
-          issue(
-            options,
-            "Draft Figure images must not be publicly served. Remove the public asset until the article is published.",
-            line,
-            "Figure.src",
-          ),
-        );
-      }
+    } else if (rawSrc) {
+      issues.push(
+        ...validateLearnAssetReference(rawSrc, rawAlt, {
+          article: options.articleSlug,
+          file: options.file,
+          field: "Figure.src",
+          line,
+          publicRoot: options.publicRoot,
+          published: options.published,
+          allowedKinds: ["diagram", "cover"],
+          requireAlt: true,
+        }),
+      );
     }
     if (node.children.length > 0) {
       issues.push(
@@ -375,6 +420,7 @@ export function validateLearnMdx(
   const issues: LearnIssue[] = [];
   const internalLinks: InternalLearnLink[] = [];
   const citationSourceIds: string[] = [];
+  const imageSources: string[] = [];
   let tree: Root;
 
   try {
@@ -387,6 +433,7 @@ export function validateLearnMdx(
       wordCount: 0,
       internalLinks,
       citationSourceIds,
+      imageSources,
       issues: [
         issue(
           options,
@@ -451,7 +498,7 @@ export function validateLearnMdx(
         return;
       case "mdxJsxFlowElement":
       case "mdxJsxTextElement":
-        issues.push(...validateComponent(node, options, citationSourceIds));
+        issues.push(...validateComponent(node, options, citationSourceIds, imageSources));
         return;
       case "link": {
         const link = node as Link;
@@ -462,17 +509,39 @@ export function validateLearnMdx(
         return;
       }
       case "image": {
-        const imageIssue = validateImage(node.url, node.alt, options, line);
-        if (imageIssue) {
-          issues.push(imageIssue);
-        }
+        imageSources.push(node.url);
+        issues.push(...validateImage(node.url, node.alt, options, line));
         return;
       }
+      case "imageReference":
+        issues.push(
+          issue(
+            options,
+            "Reference-style images are not supported. Use an inline Markdown image.",
+            line,
+            "image",
+          ),
+        );
+        return;
+      case "linkReference":
+        issues.push(
+          issue(
+            options,
+            "Reference-style links are not supported. Use an inline Markdown link.",
+            line,
+            "href",
+          ),
+        );
+        return;
       case "definition": {
-        const linkIssue = validateLinkUrl(node.url, options, line, internalLinks);
-        if (linkIssue) {
-          issues.push(linkIssue);
-        }
+        issues.push(
+          issue(
+            options,
+            "Reference definitions are not supported. Use inline link and image syntax.",
+            line,
+            "definition",
+          ),
+        );
         return;
       }
       case "yaml":
@@ -498,6 +567,7 @@ export function validateLearnMdx(
     wordCount,
     internalLinks,
     citationSourceIds,
+    imageSources,
     issues,
   };
 }
@@ -514,10 +584,11 @@ export function resolveLearnInternalLink(
   href: string,
 ): { kind: "anchor"; anchor: string } | { kind: "path"; path: string; anchor?: string } {
   if (href.startsWith("#")) {
-    return { kind: "anchor", anchor: safeDecodeAnchor(href.slice(1)) };
+    const anchor = safeDecodeAnchor(href.slice(1));
+    return { kind: "anchor", anchor };
   }
 
-  const parsed = new URL(href, "https://learn.invalid");
+  const parsed = new URL(href, getSiteUrl());
   return {
     kind: "path",
     path: parsed.pathname,

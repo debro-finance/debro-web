@@ -9,7 +9,7 @@
   "scripts": {
     "predev": "npm run learn:registry",
     "dev": "next dev",
-    "prebuild": "npm run learn:registry",
+    "prebuild": "npm run learn:registry:check",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

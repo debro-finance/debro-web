@@ -2,7 +2,6 @@ import {
   existsSync,
   readFileSync,
   readdirSync,
-  statSync,
 } from "node:fs";
 import path from "node:path";
 
@@ -14,6 +13,10 @@ import {
   type LearnMetadata,
   type LearnSource,
 } from "./schema";
+import {
+  collectUnreferencedPublicLearnAssets,
+  validateLearnAssetReference,
+} from "./assets";
 import {
   resolveLearnInternalLink,
   validateLearnMdx,
@@ -129,50 +132,41 @@ function collectPublicAssetIssues(
   metadataFile: string,
   issues: LearnIssue[],
 ): void {
-  const assets: Array<{ field: string; src: string | null }> = [
-    { field: "coverImage.src", src: metadata.coverImage?.src ?? null },
-    { field: "ogImage", src: metadata.ogImage },
+  const assets: Array<{
+    field: string;
+    src: string | null;
+    alt: string | null;
+    kinds: Array<"cover" | "diagram" | "og">;
+  }> = [
+    {
+      field: "coverImage.src",
+      src: metadata.coverImage?.src ?? null,
+      alt: metadata.coverImage?.alt ?? null,
+      kinds: ["cover"],
+    },
+    {
+      field: "ogImage",
+      src: metadata.ogImage,
+      alt: null,
+      kinds: ["og"],
+    },
   ];
 
   for (const asset of assets) {
     if (!asset.src) {
       continue;
     }
-
-    const resolved = path.resolve(publicRoot, `.${asset.src}`);
-    const root = path.resolve(publicRoot);
-    if (!resolved.startsWith(`${root}${path.sep}`)) {
-      issues.push({
+    issues.push(
+      ...validateLearnAssetReference(asset.src, asset.alt, {
         article: metadata.slug,
         file: metadataFile,
         field: asset.field,
-        message: "Asset path resolves outside the public directory.",
-      });
-      continue;
-    }
-
-    const exists =
-      existsSync(/* turbopackIgnore: true */ resolved) &&
-      statSync(/* turbopackIgnore: true */ resolved).isFile();
-
-    if (metadata.status === "published" && !exists) {
-      issues.push({
-        article: metadata.slug,
-        file: metadataFile,
-        field: asset.field,
-        message: `Published article asset does not exist: ${asset.src}`,
-      });
-    }
-
-    if (metadata.status === "draft" && exists) {
-      issues.push({
-        article: metadata.slug,
-        file: metadataFile,
-        field: asset.field,
-        message:
-          "Draft assets must not be publicly served. Remove the public asset until the article is published.",
-      });
-    }
+        publicRoot,
+        published: metadata.status === "published",
+        allowedKinds: asset.kinds,
+        requireAlt: Boolean(asset.alt),
+      }),
+    );
   }
 }
 
@@ -195,6 +189,9 @@ function validateInternalLinks(
     const resolved = resolveLearnInternalLink(link.href);
 
     if (resolved.kind === "anchor") {
+      if (resolved.anchor === "main") {
+        continue;
+      }
       if (!currentAnchors.has(resolved.anchor)) {
         issues.push({
           article: record.metadata.slug,
@@ -207,7 +204,43 @@ function validateInternalLinks(
       continue;
     }
 
+    if (resolved.path === "/" || resolved.path === "/waitlist-privacy") {
+      if (
+        resolved.anchor &&
+        !["how-it-works", "why-debro", "security", "faq", "waitlist", "main"].includes(
+          resolved.anchor,
+        )
+      ) {
+        issues.push({
+          article: record.metadata.slug,
+          file: record.contentFile,
+          field: "link",
+          line: link.line,
+          message: `Internal institutional link "${link.href}" targets an unknown homepage anchor.`,
+        });
+      }
+      continue;
+    }
+
+    if (resolved.path === "" || !resolved.path.startsWith("/")) {
+      issues.push({
+        article: record.metadata.slug,
+        file: record.contentFile,
+        field: "link",
+        line: link.line,
+        message: `Internal link "${link.href}" does not match a supported route.`,
+      });
+      continue;
+    }
+
     if (!resolved.path.startsWith("/learn")) {
+      issues.push({
+        article: record.metadata.slug,
+        file: record.contentFile,
+        field: "link",
+        line: link.line,
+        message: `Internal link "${link.href}" targets an unsupported institutional route.`,
+      });
       continue;
     }
 
@@ -290,6 +323,7 @@ function validateRelatedArticles(
 
 function validateGeneratedRegistry(
   publishedSlugs: Set<string>,
+  contentRoot: string,
   generatedRegistryPath: string,
   issues: LearnIssue[],
 ): void {
@@ -327,6 +361,46 @@ function validateGeneratedRegistry(
         message: `Generated registry contains unpublished or unknown article "${slug}". Run npm run learn:registry.`,
       });
     }
+  }
+
+  const sortedSlugs = Array.from(publishedSlugs).sort();
+  const imports = sortedSlugs.map((slug) => {
+    const articlePath = path.join(
+      contentRoot,
+      slug,
+      "article.mdx",
+    );
+    let relative = path
+      .relative(path.dirname(generatedRegistryPath), articlePath)
+      .split(path.sep)
+      .join("/");
+    if (!relative.startsWith(".")) {
+      relative = `./${relative}`;
+    }
+    return `  ${JSON.stringify(slug)}: () => import(${JSON.stringify(relative)}),`;
+  });
+
+  const expected = `// @generated by scripts/generate-learn-registry.mjs. Do not edit manually.
+// Run "npm run learn:registry" after changing the published article set.
+import type { ComponentType } from "react";
+import type { MDXComponents } from "mdx/types";
+
+type GeneratedMdxModule = {
+  default: ComponentType<{ components?: MDXComponents }>;
+};
+
+export const generatedArticleLoaders: Record<string, () => Promise<GeneratedMdxModule>> = {
+${imports.join("\n")}
+};
+`;
+
+  if (generated !== expected) {
+    issues.push({
+      file: path.relative(process.cwd(), generatedRegistryPath),
+      field: "registry",
+      message:
+        "Generated registry does not exactly match the published article set. Run npm run learn:registry.",
+    });
   }
 }
 
@@ -481,9 +555,24 @@ export function createLearnRegistry(options: LearnRegistryOptions = {}): LearnRe
     validateInternalLinks(record, publishedBySlug, issues);
   }
 
+  const referencedAssets = new Set<string>();
+  for (const record of publishedRecords) {
+    if (record.metadata.coverImage) {
+      referencedAssets.add(record.metadata.coverImage.src);
+    }
+    if (record.metadata.ogImage) {
+      referencedAssets.add(record.metadata.ogImage);
+    }
+    for (const imageSource of record.mdx.imageSources) {
+      referencedAssets.add(imageSource);
+    }
+  }
+  collectUnreferencedPublicLearnAssets(publicRoot, referencedAssets, issues);
+
   if (options.checkGeneratedRegistry) {
     validateGeneratedRegistry(
       new Set(publishedRecords.map((record) => record.metadata.slug)),
+      contentRoot,
       generatedRegistryPath,
       issues,
     );
