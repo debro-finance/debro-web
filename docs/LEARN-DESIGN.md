@@ -52,9 +52,9 @@ worktree or its registry/assets:
 ```bash
 PREVIEW_DIR="$(mktemp -d /tmp/debro-learn-preview.XXXXXX)"
 git worktree add --detach "$PREVIEW_DIR" HEAD
-ln -s "$PWD/node_modules" "$PREVIEW_DIR/node_modules"
-node "$PREVIEW_DIR/tests/fixtures/learn-preview/create-preview.mjs" "$PREVIEW_DIR"
 cd "$PREVIEW_DIR"
+npm ci
+node "$PREVIEW_DIR/tests/fixtures/learn-preview/create-preview.mjs" "$PREVIEW_DIR"
 npm run learn:registry
 LEARN_DEV_PREVIEW=true npm run dev -- --hostname 127.0.0.1 --port 3003
 ```

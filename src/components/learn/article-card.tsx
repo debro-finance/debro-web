@@ -85,7 +85,7 @@ export function LearnArticleCard({
             <span>{article.readingTimeMinutes} min read</span>
           </p>
         </div>
-        <span aria-hidden="true" className="hidden size-10 items-center justify-center rounded-full text-navy transition-colors group-hover:bg-hover md:inline-flex">
+        <span aria-hidden="true" className="hidden size-10 items-center justify-center rounded-full text-navy transition-colors group-hover:bg-hover md:order-3 md:inline-flex">
           →
         </span>
       </Link>
