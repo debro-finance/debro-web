@@ -41,10 +41,10 @@ export function buildMetadata(): Metadata {
       locale: "en_US",
       images: [
         {
-          url: "/branding/og-image.png",
+          url: "/branding/og-home-v2.png",
           width: 1200,
           height: 630,
-          alt: "DeBro — a simpler way to invest in tokenized assets.",
+          alt: "DeBro — a simpler way to invest in tokenized assets, with global opportunities on one platform.",
         },
       ],
     },
@@ -52,7 +52,7 @@ export function buildMetadata(): Metadata {
       card: "summary_large_image",
       title: SITE_TITLE,
       description: SITE_DESCRIPTION,
-      images: ["/branding/og-image.png"],
+      images: ["/branding/og-home-v2.png"],
     },
     robots: {
       index: indexable,
@@ -212,10 +212,10 @@ export function buildLearnIndexMetadata(): Metadata {
       locale: "en_US",
       images: [
         {
-          url: "/branding/og-image.png",
+          url: "/branding/og-learn-v2.png",
           width: 1200,
           height: 630,
-          alt: "DeBro Learn — educational resources for tokenized assets.",
+          alt: "DeBro Learn — understand what you invest in with financial education on tokenized assets and markets.",
         },
       ],
     },
@@ -223,7 +223,7 @@ export function buildLearnIndexMetadata(): Metadata {
       card: "summary_large_image",
       title,
       description: LEARN_DESCRIPTION,
-      images: ["/branding/og-image.png"],
+      images: ["/branding/og-learn-v2.png"],
     },
     robots: learnRobots(),
     metadataBase: new URL(siteUrl),
@@ -250,10 +250,10 @@ export function buildEditorialPolicyMetadata(): Metadata {
       locale: "en_US",
       images: [
         {
-          url: "/branding/og-image.png",
+          url: "/branding/og-learn-v2.png",
           width: 1200,
           height: 630,
-          alt: "DeBro Learn editorial policy.",
+          alt: "DeBro Learn — understand what you invest in with financial education on tokenized assets and markets.",
         },
       ],
     },
@@ -261,7 +261,7 @@ export function buildEditorialPolicyMetadata(): Metadata {
       card: "summary_large_image",
       title,
       description,
-      images: ["/branding/og-image.png"],
+      images: ["/branding/og-learn-v2.png"],
     },
     robots: learnRobots(),
     metadataBase: new URL(getSiteUrl()),

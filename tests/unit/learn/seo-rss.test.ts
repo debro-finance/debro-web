@@ -105,6 +105,25 @@ describe("Learn metadata and structured data", () => {
     expect(policy.robots).toMatchObject({ index: false, follow: false });
   });
 
+  it("uses the shared Learn social card for the index and editorial policy", () => {
+    for (const metadata of [
+      buildLearnIndexMetadata(),
+      buildEditorialPolicyMetadata(),
+    ]) {
+      expect(metadata.openGraph?.images).toMatchObject([
+        {
+          url: "/branding/og-learn-v2.png",
+          width: 1200,
+          height: 630,
+        },
+      ]);
+      expect(metadata.twitter).toMatchObject({
+        card: "summary_large_image",
+        images: ["/branding/og-learn-v2.png"],
+      });
+    }
+  });
+
   it("builds article metadata that overrides homepage sharing fields", () => {
     vi.stubEnv("SITE_INDEXABLE", "true");
     vi.stubEnv("VERCEL_ENV", "production");
@@ -122,6 +141,10 @@ describe("Learn metadata and structured data", () => {
       publishedTime: "2026-11-01T00:00:00.000Z",
       modifiedTime: "2026-11-15T00:00:00.000Z",
       section: "Tokenized Assets",
+    });
+    expect(metadata.openGraph?.images).toMatchObject([{ url: article.ogImage }]);
+    expect(metadata.twitter).toMatchObject({
+      images: [article.ogImage],
     });
     expect(metadata.robots).toMatchObject({ index: true, follow: true });
   });
