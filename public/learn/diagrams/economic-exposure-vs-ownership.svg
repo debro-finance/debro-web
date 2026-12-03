@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="510" viewBox="0 0 600 510" role="img" aria-labelledby="title desc">
+<title id="title">Similar economic exposure, different legal rights</title><desc id="desc">Hypothetical example: a traditional share and stock-linked token each start at 100 dollars. The share rises to 120 dollars and the token tracks approximately 120 dollars. The first represents an equity interest; the second represents a contractual claim. Assumes accurate tracking, excluding fees, taxes and distributions.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="600" height="510" rx="16" fill="#F0F0F2"/>
+<rect x="20" y="20" width="270" height="400" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="155" y="58" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Traditional share</text>
+<text x="155" y="94" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">Initial value</text>
+<text x="155" y="135" fill="#141B3D" font-size="38" font-weight="600" text-anchor="middle">$100</text>
+<path d="M155 151 V190 M149 183 L155 190 L161 183" fill="none" stroke="#767981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="217" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Illustrative value</text>
+<text x="155" y="258" fill="#141B3D" font-size="38" font-weight="600" text-anchor="middle">$120</text>
+<text x="155" y="286" fill="#4A4C55" font-size="21" font-weight="500" text-anchor="middle">+20%</text>
+<path d="M40 307 L270 307" fill="none" stroke="#DDDFE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="343" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Equity interest</text>
+<text x="155" y="375" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">Rights tied to the</text>
+<text x="155" y="400" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">share class</text>
+<rect x="310" y="20" width="270" height="400" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="445" y="58" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Stock-linked token</text>
+<text x="445" y="94" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">Initial value</text>
+<text x="445" y="135" fill="#141B3D" font-size="38" font-weight="600" text-anchor="middle">$100</text>
+<path d="M445 151 V190 M439 183 L445 190 L451 183" fill="none" stroke="#767981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="445" y="217" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Illustrative value</text>
+<text x="445" y="258" fill="#141B3D" font-size="38" font-weight="600" text-anchor="middle">~$120</text>
+<text x="445" y="286" fill="#4A4C55" font-size="21" font-weight="500" text-anchor="middle">~+20%</text>
+<path d="M330 307 L560 307" fill="none" stroke="#DDDFE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="445" y="343" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Contractual claim</text>
+<text x="445" y="375" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">Rights tied to the</text>
+<text x="445" y="400" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">product terms</text>
+<text x="300" y="452" fill="#141B3D" font-size="23" font-weight="600" text-anchor="middle">Similar exposure does not imply equal rights.</text>
+<text x="300" y="485" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Hypothetical example · Not actual market data</text>
+</g>
+</svg>

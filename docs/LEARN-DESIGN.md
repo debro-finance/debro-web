@@ -1,6 +1,7 @@
 # DeBro Learn — Design & UX
 
-Status: **Phase 2 implementation complete; owner visual approval pending.**
+Status: **Phase 2 implementation complete; Phase 3 release preparation in draft PR #36;
+owner visual approval of the public entry point pending.**
 
 ## Shared system
 
@@ -10,10 +11,12 @@ Learn has no independent logo or parallel design system.
 
 ## Release exposure
 
-Public Learn navigation and routes remain controlled by `LEARN_RELEASE_READY` and
-`isLearnEnabled()`. `LEARN_RELEASE_READY` remains `false`. A local development preview
-requires `NODE_ENV=development` and `LEARN_DEV_PREVIEW=true`; preview and production
-builds cannot enable Learn through that mechanism.
+Public Learn navigation and routes are controlled by `LEARN_RELEASE_READY` and
+`isLearnEnabled()`. The release gate is enabled in the Phase 3 release-preparation PR, so
+Learn appears in the institutional header, mobile navigation and footer. Public availability
+still depends on the owner's merge into `main` and an approved production deployment. In
+local development, `LEARN_DEV_PREVIEW=true` can enable the routes when the gate is off; it
+can never enable Learn in a production build, including Vercel Preview.
 
 ## Index layout
 
@@ -40,7 +43,8 @@ Metadata uses category/type text, a neutral difficulty bar, and reading time.
 KeyTakeaways use the secondary surface; EditorialNote uses a thin navy left border.
 Tables scroll inside a contained region. Figures require intrinsic pixel dimensions and use
 responsive containment, preserving their aspect ratio without cropping. Citations link to
-stable source entries.
+stable source entries. Copy-link feedback wraps inside the viewport and stays above adjacent
+media at narrow widths.
 
 ## Local visual preview
 
@@ -69,3 +73,7 @@ down and back up, and expand its native disclosure below 1024px.
 After stopping the dev server, remove the disposable worktree with
 `git worktree remove --force "$PREVIEW_DIR"`. No temporary article, generated asset or
 fixture route should be copied into the production worktree.
+
+For visual QA against the real Phase 3 collection, use the isolated worktree procedure in
+`docs/LEARN.md` instead of the fixture generator. It temporarily publishes the three drafts
+inside its own worktree and never commits that state.

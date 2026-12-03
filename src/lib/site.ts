@@ -69,7 +69,7 @@ export const WAITLIST_HREF = "#waitlist";
  * The owner flips this only after the Design & UX phase and initial editorial
  * content have been reviewed. It is never controlled by a preview URL.
  */
-export const LEARN_RELEASE_READY = false;
+export const LEARN_RELEASE_READY = true;
 
 /**
  * Local visual development may opt in with a development-only flag. This can

@@ -37,7 +37,7 @@ export function CopyArticleLink({ url }: { url: string }) {
       <span
         role="status"
         aria-live="polite"
-        className="absolute right-0 top-full mt-2 whitespace-nowrap rounded-full bg-navy px-3 py-1.5 text-xs font-semibold text-white"
+        className="absolute left-0 top-full z-10 mt-2 w-max max-w-[min(20rem,calc(100vw-2rem))] whitespace-normal rounded-panel bg-navy px-3 py-1.5 text-xs font-semibold text-white"
         hidden={!feedback}
       >
         {feedback}

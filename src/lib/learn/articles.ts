@@ -114,11 +114,45 @@ function toArticle(record: LearnRecord): LearnArticle {
   };
 }
 
+/**
+ * Preferred reading order for the initial editorial collection. It is only
+ * used to break ties between these articles when their publication dates are
+ * identical; publication date remains the primary sort key.
+ */
+const INITIAL_COLLECTION_ORDER = [
+  "what-are-tokenized-stocks",
+  "tokenized-stocks-vs-traditional-stocks",
+  "do-tokenized-stocks-pay-dividends",
+] as const;
+
+const INITIAL_COLLECTION_RANK = new Map<string, number>(
+  INITIAL_COLLECTION_ORDER.map((slug, index) => [slug, index]),
+);
+
 function sortPublished<T extends { publishedAt: string; slug: string }>(items: T[]): T[] {
   return [...items].sort((left, right) => {
     if (left.publishedAt !== right.publishedAt) {
       return left.publishedAt < right.publishedAt ? 1 : -1;
     }
+
+    // Initial-collection articles sort first in their approved reading order.
+    // Every other same-date article follows, sorted by slug ascending. Both
+    // branches are keyed independently of the pair being compared, so the
+    // ordering stays transitive no matter which two articles are compared.
+    const leftRank = INITIAL_COLLECTION_RANK.get(left.slug);
+    const rightRank = INITIAL_COLLECTION_RANK.get(right.slug);
+    if (leftRank !== undefined || rightRank !== undefined) {
+      if (leftRank === undefined) {
+        return 1;
+      }
+      if (rightRank === undefined) {
+        return -1;
+      }
+      if (leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
+    }
+
     if (left.slug !== right.slug) {
       return left.slug < right.slug ? -1 : 1;
     }

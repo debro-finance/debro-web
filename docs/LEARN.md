@@ -1,16 +1,19 @@
 # DeBro Learn — editorial content foundation
 
-Status: **Phase 1 infrastructure and Phase 2 Design & UX implemented; public release
-disabled.** The owner must complete visual approval and editorial review before enabling
-Learn in production. See `docs/LEARN-DESIGN.md` for the implemented layout and typography.
+Status: **Phase 1 infrastructure, Phase 2 Design & UX and Phase 3 initial editorial
+collection integrated.** The three articles, their nine approved assets, the generated
+registry and the centralized release gate are prepared in draft PR #36. Learn is not yet
+publicly launched: that requires the owner's review and manual merge of `development` into
+`main`, followed by an approved production deployment. See `docs/LEARN-DESIGN.md` for the
+implemented layout and typography.
 
 ## Scope
 
 DeBro Learn is an educational library about tokenized assets, investing, financial markets
 and blockchain infrastructure. It is not investment advice, a product claim, a market-data
-service or a substitute for issuer documentation. Phase 1 delivers the content pipeline,
-validation, routes, metadata and tests. It does **not** publish production or fixture
-articles and does not link Learn from the public landing page.
+service or a substitute for issuer documentation. The content pipeline, validation, routes,
+metadata and tests are described below. The public landing page does not link Learn; the
+Learn navigation entry appears only when `isLearnEnabled()` is true.
 
 ## Content layout
 
@@ -23,7 +26,7 @@ content/learn/
     └── article.mdx
 
 public/learn/
-├── covers/       # 16:9 article cover images
+├── covers/       # 3:2 article cover images (1536x1024 in the initial collection)
 ├── diagrams/     # in-article diagrams
 └── og/           # 1200x630 Open Graph images
 ```
@@ -143,14 +146,16 @@ editing an article or generated registry if a hot reload does not re-run `next.c
 | `/learn/editorial-policy` | Editorial policy |
 | `/learn/rss.xml` | RSS 2.0 feed |
 
-Learn readiness is centralized in `src/lib/site.ts`. `LEARN_RELEASE_READY` is `false` in
-Phase 1. Every Learn route returns `404` while Learn is disabled. A local-only preview can
-be enabled with `NODE_ENV=development` and `LEARN_DEV_PREVIEW=true`; this cannot enable
-Learn in a production build, including Vercel Preview.
+Learn readiness is centralized in `src/lib/site.ts`. `LEARN_RELEASE_READY` is enabled in the
+release-preparation PR. Every Learn route is gated by `isLearnEnabled()`; the routes become
+publicly reachable only after this branch is merged and deployed. In local development,
+`LEARN_DEV_PREVIEW=true` can enable the routes when the release gate is off, and it can never
+enable Learn in a production build, including Vercel Preview.
 
-Learn is not added to the public header, footer or landing-page navigation. Enabling Learn
-is a separate, owner-approved release step that must also add an intentional public entry
-point.
+Learn appears in the institutional header, mobile navigation and footer only while
+`isLearnEnabled()` is true. The public landing page still does not link Learn. Making the
+Learn section publicly available is a separate release step completed by the owner's merge
+and an approved production deployment.
 
 ## SEO, sitemap and RSS
 
@@ -168,6 +173,66 @@ SEO system:
   **and** the site is indexable. Drafts and the RSS feed are never listed.
 - `/learn/rss.xml` is served only when Learn is enabled **and** the site is indexable. It
   contains published articles only and escapes XML values.
+
+## Initial editorial collection (Phase 3)
+
+The initial collection contains three approved articles, prepared for release on
+`2026-12-02`. All use the `Tokenized Assets` category and the institutional byline
+`DeBro Editorial`.
+
+| Slug | Title | Type | Level |
+| --- | --- | --- | --- |
+| `what-are-tokenized-stocks` | What Are Tokenized Stocks? | Explainer | Beginner |
+| `tokenized-stocks-vs-traditional-stocks` | Tokenized Stocks vs. Traditional Stocks: What Do You Actually Own? | Comparison | Intermediate |
+| `do-tokenized-stocks-pay-dividends` | Do Tokenized Stocks Pay Dividends? | Explainer | Beginner |
+
+Each article ships with an approved 1536x1024 WebP cover (3:2), an original SVG diagram
+whose intrinsic dimensions match its `<Figure>` declaration, and a 1200x630 PNG Open Graph
+image. Do not regenerate or substitute this artwork.
+
+### Content and asset state
+
+The initial collection is prepared for release with the owner-approved publication date
+`2026-12-02` and `updatedAt: null`. The nine approved assets are committed under
+`public/learn/{covers,diagrams,og}/`, and the generated registry contains exactly the three
+article loaders. Keep future drafts isolated: a draft's assets must stay outside
+`public/learn/`, because the validator rejects public assets associated with unpublished
+articles and unreferenced files. A draft GitHub PR does not provide confidentiality.
+
+### Initial ordering
+
+When the three launch articles share a publication date, a narrow deterministic tie-break
+uses the preferred reading order: What Are Tokenized Stocks?, Tokenized Stocks vs.
+Traditional Stocks, Do Tokenized Stocks Pay Dividends?. The featured article is therefore
+article 001. Publication date remains the primary sort key, so a genuinely newer article is
+still featured, and every other same-date pair keeps the existing slug-ascending fallback.
+There is no manually maintained featured flag.
+
+### Local visual QA
+
+With the release gate enabled, run `npm run dev -- --hostname 127.0.0.1 --port 3003` and
+inspect `/learn`, all three article routes and `/learn/editorial-policy` at 320, 390, 768,
+1024 and 1440px. Check cover crops, long-title wrapping, the sticky desktop table of
+contents and its active-section tracking, the mobile disclosure, diagrams, tables, citations,
+related articles, the waitlist call to action and contextual footer navigation. Confirm that
+no page scrolls horizontally at the document level. Clipboard success depends on browser
+permissions; verify the failure fallback when the environment denies clipboard access.
+For uncommitted preview states, use a disposable worktree and never commit the temporary
+publication changes.
+
+### Release status
+
+Completed in draft PR #36: owner-approved publication date, published metadata, asset
+integration, registry regeneration, release-gate enablement and final QA.
+
+Remaining before public availability:
+
+1. Owner review and merge of PR #36 into `development`.
+2. Owner's manual merge of `development` into `main`.
+3. An approved production deployment, followed by sitemap/RSS verification.
+
+Learn is not publicly launched until those steps occur. Do not invent publication dates or
+describe the section as launched before the production deployment is verified.
 
 ## Author workflow
 
@@ -195,8 +260,13 @@ temporary fixtures outside `content/learn/`.
 ## Release gates
 
 - [ ] Owner approves Learn's public entry point and visual design.
-- [ ] Initial articles complete human editorial, factual, risk and accessibility review.
-- [ ] `LEARN_RELEASE_READY` is changed only in an owner-approved release PR.
-- [ ] Learn is linked from the public site only in that release PR.
-- [ ] Indexing remains gated by `SITE_INDEXABLE=true` **and** `VERCEL_ENV=production`.
+- [x] Initial articles complete human editorial, factual, risk and accessibility review.
+- [x] Issuer-contract review completed for the base prospectus, both supplements and one
+      product-specific Final Terms (AAPLx); the same document does not establish identical
+      terms for every xStock.
+- [x] Editorial contact address (`hello@debro.finance`) and integration disclosures confirmed.
+- [x] `LEARN_RELEASE_READY` is enabled in the owner-authorized release-preparation PR.
+- [x] Learn navigation is exposed only through the centralized release gate.
+- [x] Indexing remains gated by `SITE_INDEXABLE=true` **and** `VERCEL_ENV=production`.
 - [ ] Sitemap and RSS are verified on an approved production deployment.
+- [ ] Owner merges PR #36 into `development`, then merges `development` into `main`.

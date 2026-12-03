@@ -104,6 +104,92 @@ describe("Learn article registry", () => {
     ]);
   });
 
+  it("uses the initial collection reading order for same-date launch articles", () => {
+    fixture.writeArticle({
+      metadata: published("do-tokenized-stocks-pay-dividends", "2026-12-01"),
+    });
+    fixture.writeArticle({
+      metadata: published("what-are-tokenized-stocks", "2026-12-01"),
+    });
+    fixture.writeArticle({
+      metadata: published("tokenized-stocks-vs-traditional-stocks", "2026-12-01"),
+    });
+
+    const result = registry();
+
+    expect(result.getPublishedArticles().map((article) => article.slug)).toEqual([
+      "what-are-tokenized-stocks",
+      "tokenized-stocks-vs-traditional-stocks",
+      "do-tokenized-stocks-pay-dividends",
+    ]);
+    expect(result.getLatestPublishedArticle()?.slug).toBe("what-are-tokenized-stocks");
+    expect(result.getPublishedArticlesForListing().map((article) => article.slug)).toEqual([
+      "tokenized-stocks-vs-traditional-stocks",
+      "do-tokenized-stocks-pay-dividends",
+    ]);
+  });
+
+  it("orders initial and unrelated same-date articles with a consistent total order", () => {
+    const sameDate = "2026-12-01";
+    const collection = [
+      "do-tokenized-stocks-pay-dividends",
+      "what-are-tokenized-stocks",
+      "zzz-unrelated",
+      "tokenized-stocks-vs-traditional-stocks",
+      "mmm-unrelated",
+      "aaa-unrelated",
+    ];
+    const expected = [
+      "what-are-tokenized-stocks",
+      "tokenized-stocks-vs-traditional-stocks",
+      "do-tokenized-stocks-pay-dividends",
+      "aaa-unrelated",
+      "mmm-unrelated",
+      "zzz-unrelated",
+    ];
+
+    for (const slug of collection) {
+      fixture.writeArticle({ metadata: published(slug, sameDate) });
+    }
+    const forward = registry().getPublishedArticles().map((article) => article.slug);
+
+    // Rewrite the same set in the opposite order; directory discovery is
+    // sorted, so the registry must produce the identical total ordering.
+    for (const slug of [...collection].reverse()) {
+      fixture.writeArticle({ metadata: published(slug, sameDate) });
+    }
+    const reversed = registry().getPublishedArticles().map((article) => article.slug);
+
+    expect(forward).toEqual(expected);
+    expect(reversed).toEqual(expected);
+    expect(registry().getLatestPublishedArticle()?.slug).toBe(
+      "what-are-tokenized-stocks",
+    );
+  });
+
+  it("still features a genuinely newer article over the initial collection", () => {
+    fixture.writeArticle({
+      metadata: published("what-are-tokenized-stocks", "2026-12-01"),
+    });
+    fixture.writeArticle({
+      metadata: published("tokenized-stocks-vs-traditional-stocks", "2026-12-01"),
+    });
+    fixture.writeArticle({
+      metadata: published("do-tokenized-stocks-pay-dividends", "2026-12-01"),
+    });
+    fixture.writeArticle({ metadata: published("newer-article", "2026-12-02") });
+
+    const result = registry();
+
+    expect(result.getLatestPublishedArticle()?.slug).toBe("newer-article");
+    expect(result.getPublishedArticles().map((article) => article.slug)).toEqual([
+      "newer-article",
+      "what-are-tokenized-stocks",
+      "tokenized-stocks-vs-traditional-stocks",
+      "do-tokenized-stocks-pay-dividends",
+    ]);
+  });
+
   it("does not reorder an existing article when only its update date changes", () => {
     fixture.writeArticle({
       metadata: published("older-article", "2026-10-01", {

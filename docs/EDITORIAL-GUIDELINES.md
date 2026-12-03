@@ -14,6 +14,20 @@ issuer, product, jurisdiction or wallet configuration.
 Learn content is educational. It is not investment, legal, tax or accounting advice, and it
 is not an offer to buy or sell a financial instrument.
 
+## Provider-neutral education
+
+- Explain general financial concepts objectively and independently of specific providers.
+- Use technologies and providers relevant to DeBro's existing or planned integrations as
+  concrete examples when they improve understanding. Current examples include xStocks,
+  Solana, Jupiter and DeBro Direct.
+- Mention unrelated providers only briefly when educationally necessary.
+- Do not dedicate substantial sections to the technical implementation of products DeBro
+  does not integrate unless the article is explicitly intended to compare providers.
+- A reference to a provider is not an endorsement. Do not invent commercial partnerships,
+  endorsements, product availability or integration status.
+- Disclose relevant commercial relationships and integrations where appropriate, and keep
+  the explanation balanced rather than promotional.
+
 ## Voice and structure
 
 - Write in clear, neutral English. Prefer short sentences and concrete examples.
@@ -38,6 +52,9 @@ is not an offer to buy or sell a financial instrument.
 - Cite the specific document, not a homepage, whenever possible. Record an access date.
 - Do not generalize one issuer's terms across the market. Say "this product's terms
   provide..." rather than "tokenized assets provide...".
+- When describing issuer-specific rights, collateral or income treatment, cite the
+  applicable prospectus and the product-specific Final Terms. One product's Final Terms do
+  not establish the contractual terms of every product in a collection.
 - Distinguish:
   - economic exposure from direct legal ownership;
   - token transferability from redemption rights;
