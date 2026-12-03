@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="624" viewBox="0 0 600 624" role="img" aria-labelledby="title desc">
+<title id="title">Cash distribution versus automatic dividend reinvestment</title><desc id="desc">Hypothetical initial position: 10 shares at 100 dollars, worth 1,000 dollars. A 2 dollar per-share dividend produces 20 dollars, and the illustrative ex-dividend price is 98 dollars. Cash distribution leaves 10 shares worth 980 dollars plus 20 dollars cash. Reinvestment buys about 0.2041 additional shares, giving about 10.2041 shares worth 1,000 dollars and no separate cash. Excludes taxes, fees and other price movements.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="600" height="624" rx="16" fill="#F0F0F2"/>
+<rect x="21" y="18" width="558" height="108" rx="12" fill="#141B3D"/>
+<text x="300" y="48" fill="#CBD0DC" font-size="22" font-weight="500" text-anchor="middle">Initial position</text>
+<text x="300" y="86" fill="#FAFAFA" font-size="39" font-weight="600" text-anchor="middle">$1,000</text>
+<text x="300" y="113" fill="#CBD0DC" font-size="22" font-weight="400" text-anchor="middle">10 shares × $100</text>
+<text x="300" y="156" fill="#141B3D" font-size="24" font-weight="600" text-anchor="middle">$2 dividend per share · $20 total</text>
+<text x="300" y="183" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Illustrative share price after dividend: $98</text>
+<path d="M300 194 V211 H155 V232 M300 211 H445 V232 M149 225 L155 232 L161 225 M439 225 L445 232 L451 225" fill="none" stroke="#767981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="20" y="241" width="270" height="258" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="155" y="278" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Cash distribution</text>
+<text x="155" y="323" fill="#141B3D" font-size="27" font-weight="600" text-anchor="middle">10 shares</text>
+<text x="36" y="352" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="start">Equity value</text>
+<text x="274" y="352" fill="#141B3D" font-size="23" font-weight="600" text-anchor="end">$980</text>
+<text x="36" y="385" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="start">Cash</text>
+<text x="274" y="385" fill="#141B3D" font-size="23" font-weight="600" text-anchor="end">$20</text>
+<rect x="36" y="405" width="238" height="12" rx="6" fill="#CBD0DC"/>
+<rect x="36" y="405" width="233.24" height="12" rx="6" fill="#141B3D"/>
+<path d="M36 431 L274 431" fill="none" stroke="#DDDFE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="155" y="455" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Total value</text>
+<text x="155" y="486" fill="#141B3D" font-size="30" font-weight="600" text-anchor="middle">$1,000</text>
+<rect x="310" y="241" width="270" height="258" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="445" y="266" fill="#141B3D" font-size="23" font-weight="600" text-anchor="middle">Automatic</text>
+<text x="445" y="290" fill="#141B3D" font-size="23" font-weight="600" text-anchor="middle">reinvestment</text>
+<text x="445" y="323" fill="#141B3D" font-size="27" font-weight="600" text-anchor="middle">~10.2041 shares</text>
+<text x="326" y="352" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="start">Equity value</text>
+<text x="564" y="352" fill="#141B3D" font-size="23" font-weight="600" text-anchor="end">~$1,000</text>
+<text x="326" y="385" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="start">Cash</text>
+<text x="564" y="385" fill="#141B3D" font-size="23" font-weight="600" text-anchor="end">$0</text>
+<rect x="326" y="405" width="238" height="12" rx="6" fill="#CBD0DC"/>
+<rect x="326" y="405" width="238" height="12" rx="6" fill="#141B3D"/>
+<path d="M326 431 L564 431" fill="none" stroke="#DDDFE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="445" y="455" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Total value</text>
+<text x="445" y="486" fill="#141B3D" font-size="30" font-weight="600" text-anchor="middle">~$1,000</text>
+<rect x="182" y="513" width="14" height="14" rx="2" fill="#141B3D"/>
+<text x="205" y="526" fill="#4A4C55" font-size="19" font-weight="400" text-anchor="start">Equity</text>
+<rect x="335" y="513" width="14" height="14" rx="2" fill="#CBD0DC"/>
+<text x="358" y="526" fill="#4A4C55" font-size="19" font-weight="400" text-anchor="start">Cash</text>
+<text x="300" y="559" fill="#141B3D" font-size="24" font-weight="600" text-anchor="middle">Same theoretical total value.</text>
+<text x="300" y="583" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Different allocation between equity and cash.</text>
+<text x="300" y="609" fill="#4A4C55" font-size="19" font-weight="400" text-anchor="middle">Hypothetical · Excludes taxes and fees</text>
+</g>
+</svg>

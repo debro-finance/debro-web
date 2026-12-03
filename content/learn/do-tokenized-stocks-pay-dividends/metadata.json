@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "slug": "do-tokenized-stocks-pay-dividends",
+  "title": "Do Tokenized Stocks Pay Dividends?",
+  "description": "Learn how tokenized stocks handle dividends, automatic reinvestment, token balance adjustments, and dividend-related economic exposure.",
+  "category": "Tokenized Assets",
+  "type": "Explainer",
+  "level": "Beginner",
+  "author": "DeBro Editorial",
+  "status": "published",
+  "publishedAt": "2026-12-02",
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/do-tokenized-stocks-pay-dividends.webp",
+    "alt": "A segmented silver ring with a lifted wedge and a curved return arrow on a navy technical grid."
+  },
+  "ogImage": "/learn/og/do-tokenized-stocks-pay-dividends.png",
+  "relatedArticles": [
+    "what-are-tokenized-stocks",
+    "tokenized-stocks-vs-traditional-stocks"
+  ],
+  "sources": [
+    {
+      "id": "stocks",
+      "title": "Stocks - FAQs",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "sec-tokenized-securities",
+      "title": "Statement on Tokenized Securities",
+      "publisher": "Staff of the U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-dividends",
+      "title": "Dividends and Stock Splits",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/docs/dividends-and-stock-splits",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "xstocks-multiplier",
+      "title": "How xStocks Handles Dividends & Stock Splits",
+      "publisher": "xStocks",
+      "url": "https://docs.xstocks.fi/developers/multipliers",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "solana-scaled-ui",
+      "title": "Scaled UI Amount",
+      "publisher": "Solana Developer Docs",
+      "url": "https://solana.com/developers/docs/tokens/extensions/scaled-ui-amount",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "solana-integration",
+      "title": "Scaled UI Amount Integration Guide",
+      "publisher": "Solana Developer Docs",
+      "url": "https://solana.com/developers/docs/tokens/extensions/scaled-ui-amount/integration-guide",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "other-issuer-dividends",
+      "title": "Ondo Stocks — dividend and total-return FAQ",
+      "publisher": "Ondo Finance",
+      "url": "https://ondo.finance/ondo-stocks",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "ex-dividend-dates",
+      "title": "Ex-Dividend Dates: When Are You Entitled to Stock and Cash Dividends",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ex-dividend-dates-when-are-you-entitled-stock-and",
+      "accessedAt": "2026-12-02"
+    },
+    {
+      "id": "aaplx-final-terms",
+      "title": "Final Terms for Product Nr. 18 Apple xStock AAPLx",
+      "publisher": "Backed Assets (JE) Limited",
+      "url": "https://sppdownloaddocumentservice.l-p-a.com/api/DownloadDocument/UPI/CH1436219187/BF%20Final%20Terms%20AND%20Summary%20%28PDF%29",
+      "accessedAt": "2026-12-02"
+    }
+  ]
+}

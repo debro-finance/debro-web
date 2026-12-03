@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="490" viewBox="0 0 600 490" role="img" aria-labelledby="title desc">
+<title id="title">One possible collateral-backed tokenization structure</title><desc id="desc">A third-party issuer arranges custody of underlying shares as collateral and issues a blockchain-based instrument. The token holder holds the issued instrument; rights depend on its terms. The diagram does not represent all tokenized securities.</desc>
+<g font-family="Inter, Arial, sans-serif">
+<rect x="0" y="0" width="600" height="490" rx="16" fill="#F0F0F2"/>
+<rect x="138" y="18" width="324" height="93" rx="12" fill="#141B3D"/>
+<text x="300" y="56" fill="#FAFAFA" font-size="26" font-weight="600" text-anchor="middle">Third-party issuer</text>
+<text x="300" y="84" fill="#CBD0DC" font-size="22" font-weight="400" text-anchor="middle">Defines product terms</text>
+<path d="M300 111 V137 H153 V144 M300 137 H447 V144 M153 169 V181 M447 169 V181 M147 174 L153 181 L159 174 M441 174 L447 181 L453 174" fill="none" stroke="#767981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="153" y="163" fill="#4A4C55" font-size="20" font-weight="500" text-anchor="middle">Arranges custody</text>
+<text x="447" y="163" fill="#4A4C55" font-size="20" font-weight="500" text-anchor="middle">Issues token</text>
+<rect x="21" y="190" width="264" height="104" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="153" y="226" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Custodied shares</text>
+<text x="153" y="256" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">Underlying shares</text>
+<text x="153" y="279" fill="#4A4C55" font-size="21" font-weight="400" text-anchor="middle">held as collateral</text>
+<rect x="315" y="190" width="264" height="104" rx="12" fill="#1E274F"/>
+<text x="447" y="225" fill="#FAFAFA" font-size="22" font-weight="600" text-anchor="middle">Tokenized instrument</text>
+<text x="447" y="255" fill="#CBD0DC" font-size="21" font-weight="400" text-anchor="middle">Recorded on</text>
+<text x="447" y="279" fill="#CBD0DC" font-size="21" font-weight="400" text-anchor="middle">a blockchain</text>
+<path d="M447 295 V326 M441 319 L447 326 L453 319" fill="none" stroke="#767981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="315" y="335" width="264" height="87" rx="12" fill="#FAFAFA" stroke="#DDDFE4" stroke-width="1.5"/>
+<text x="447" y="370" fill="#141B3D" font-size="25" font-weight="600" text-anchor="middle">Token holder</text>
+<text x="447" y="399" fill="#4A4C55" font-size="20" font-weight="400" text-anchor="middle">Holds issued instrument</text>
+<path d="M153 294 V331" fill="none" stroke="#767981" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 5"/>
+<text x="153" y="358" fill="#4A4C55" font-size="22" font-weight="500" text-anchor="middle">Collateral is not</text>
+<text x="153" y="384" fill="#4A4C55" font-size="22" font-weight="500" text-anchor="middle">direct share ownership</text>
+<path d="M22 438 L578 438" fill="none" stroke="#DDDFE4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="300" y="469" fill="#141B3D" font-size="22" font-weight="500" text-anchor="middle">Rights depend on the instrument’s terms.</text>
+</g>
+</svg>

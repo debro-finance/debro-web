@@ -7,11 +7,12 @@ import { Security } from "@/components/sections/security";
 import { WaitlistSection } from "@/components/sections/waitlist-section";
 import { WhyDeBro } from "@/components/sections/why-debro";
 import { StructuredData } from "@/components/seo/structured-data";
+import { isLearnEnabled } from "@/lib/site";
 
 export default function HomePage() {
   return (
     <>
-      <SiteHeader />
+      <SiteHeader learnEnabled={isLearnEnabled()} />
       <main id="main">
         <Hero />
         <HowItWorks />

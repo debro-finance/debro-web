@@ -20,6 +20,7 @@ This repository contains the single-page institutional landing site planned for 
 - Accessible FAQ using native `details`/`summary`.
 - Waitlist form with explicit consent, loading, success, duplicate-safe, validation and error states, plus a honeypot.
 - Dedicated Waitlist Privacy page at `/waitlist-privacy`, linked from the footer and waitlist form; outstanding publication and deletion requirements are tracked in `docs/PRIVACY-DRAFT.md`.
+- Learn editorial foundation: validated MDX articles, static routes, table of contents, reading time, structured data, sitemap and RSS support. Learn is **not publicly enabled or linked** in Phase 1; see `docs/LEARN.md`.
 - Server-side waitlist route with Zod validation, lowercase normalization, parameterized SQL, unique-email handling, in-memory rate limiting and safe error responses.
 - Neon-compatible server-only database adapter, tracked SQL migrations and an operator removal script.
 - Metadata, canonical URL, Open Graph/Twitter cards, generated 1200×630 OG image, favicons, JSON-LD, `robots.txt` and `sitemap.xml`.
@@ -29,6 +30,7 @@ This repository contains the single-page institutional landing site planned for 
 ## Stack
 
 - Next.js 16 (App Router) + React 19 + strict TypeScript
+- MDX through `@next/mdx`, `@mdx-js/*` and `remark-gfm` for the disabled Learn foundation
 - Tailwind CSS 4
 - Neon PostgreSQL through `@neondatabase/serverless` (server-only)
 - Vercel deployment and Vercel Web Analytics
@@ -57,6 +59,7 @@ Open `http://localhost:3000`.
 | `WAITLIST_ENABLED` | Set to `true` to allow waitlist writes | unset (disabled; local dev enables when `DATABASE_URL` exists) |
 | `DATABASE_URL` | Neon/PostgreSQL connection string (server-only) | unset |
 | `RATE_LIMIT_SALT` | Optional salt for in-memory hashed rate-limit keys | fallback constant |
+| `LEARN_DEV_PREVIEW` | Local-only Learn preview when `NODE_ENV=development`; never enables Learn in production | unset (disabled) |
 
 Preview and Development deployments stay non-indexable even when `SITE_INDEXABLE=true`, because indexing also requires `VERCEL_ENV=production`.
 
@@ -84,6 +87,7 @@ npm run lint
 npm run typecheck
 npm test          # unit and route tests
 npm run build
+npm run learn:registry:check
 npm run test:db   # only with a local debro_test PostgreSQL database
 ```
 
@@ -93,16 +97,18 @@ npm run test:db   # only with a local debro_test PostgreSQL database
 
 ```text
 src/app/              App Router pages, metadata routes, API route, global styles
-src/components/       Brand, layout, section and UI components
+src/components/       Brand, layout, section, Learn and UI components
 src/content/          Approved landing copy and FAQ content
-src/lib/              Site config, SEO builders, validation and rate limiting
+content/learn/        Learn article directories (metadata.json + article.mdx)
+src/lib/              Site config, SEO builders, validation, Learn registry and rate limiting
 src/server/           Server-only database adapter and waitlist service
 db/migrations/        Tracked SQL migrations
-scripts/              Migration, removal and brand asset generation scripts
-tests/unit/           Validation, route, SEO and content tests
+scripts/              Migration, removal, brand asset and Learn registry scripts
+tests/unit/           Validation, route, SEO, Learn and content tests
 tests/integration/    Real PostgreSQL persistence tests
 public/branding/      Original official SVGs, derived navy variants, OG image
-docs/                 Product, design, architecture, waitlist, SEO and QA docs
+public/learn/         Learn cover, diagram and Open Graph assets (empty until publication)
+docs/                 Product, design, architecture, Learn, waitlist, SEO and QA docs
 ```
 
 ## Deployment
@@ -119,6 +125,7 @@ docs/                 Product, design, architecture, waitlist, SEO and QA docs
 - Final approval of public copy and waitlist activation.
 - Vercel plan eligibility for the intended public commercial use.
 - Enabling `WAITLIST_ENABLED=true` and `SITE_INDEXABLE=true` in Vercel Production.
+- Enabling Learn publicly (`LEARN_RELEASE_READY`), adding its public entry point and completing editorial review.
 - Final human review and merge into `main`.
 
 ## Source of truth
@@ -128,6 +135,8 @@ docs/                 Product, design, architecture, waitlist, SEO and QA docs
 - [Design System](docs/DESIGN-SYSTEM.md)
 - [UX/UI](docs/DESIGN.md)
 - [Architecture & deployment](docs/ARCHITECTURE.md)
+- [Learn editorial foundation](docs/LEARN.md)
+- [Learn editorial guidelines](docs/EDITORIAL-GUIDELINES.md)
 - [Waitlist & privacy](docs/WAITLIST.md)
 - [SEO, indexing & performance](docs/SEO.md)
 - [Execution roadmap](docs/EXECUTION.md)

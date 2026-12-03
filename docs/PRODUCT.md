@@ -21,6 +21,9 @@ Status: APPROVED product direction (2026-11-18); refined investing-first positio
 7. Waitlist: one email field, explicit launch-notification consent, accessible result/error states.
 8. Footer: official socials/contact **only when confirmed**, the Waitlist Privacy notice, Privacy Policy / Terms when approved, and relevant risk disclosures.
 
+## Learn editorial foundation (Phase 1, disabled)
+A separate educational surface is scaffolded under `/learn` for future articles about tokenized assets, investing, financial markets and blockchain infrastructure. Phase 1 provides validated MDX content, static routes, table of contents, reading time, structured data, sitemap and RSS support only. Learn is **not publicly enabled, linked or indexable** and contains no production articles. Its public entry point, design and initial content require owner approval in a later phase. See `docs/LEARN.md` and `docs/EDITORIAL-GUIDELINES.md`.
+
 ## Conversion and lifecycle
 - Primary CTA throughout: **Join Waitlist**; repeated in header, hero, FAQ and closing section, with one reusable registration implementation.
 - All waitlist CTAs point to the waitlist **section**, never directly to the email input, so the heading and signup area are framed correctly below the sticky header.
@@ -37,7 +40,7 @@ Status: APPROVED product direction (2026-11-18); refined investing-first positio
 Avoid "stocks directly", "regulated broker", "available everywhere", "risk free", "bank-grade security" and guarantees unless specifically substantiated.
 
 ## Explicit non-goals
-No trading, wallet connection, checkout, portfolio views, account creation, blog, community features, newsletters, crypto price data or financial advice in this repository.
+No trading, wallet connection, checkout, portfolio views, account creation, blog, community features, newsletters, crypto price data or financial advice in this repository. The disabled Learn foundation is an educational library, not a blog or newsletter, and does not change these non-goals.
 
 ## Release prerequisites
 Owner-approved wording, actual official brand assets, privacy/terms/risk text reviewed for operating jurisdictions, confirmed responsible entity and privacy contact, functioning request handling, documented post-announcement deletion including backups, lawful processing of subscriber emails, domain procurement and verified Vercel production configuration. The owner should promptly decide whether to pause current public waitlist collection until the privacy requirements and request handling are finalized. Keep Production indexing and investing functionality owner-gated.

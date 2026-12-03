@@ -9,6 +9,7 @@ Status: **implementation complete on `development`; production release owner-gat
 - **Waitlist:** tracked migration, Neon adapter, server-only handler, consent, normalization, duplicates, honeypot, rate limiting, safe errors, removal script and test suite.
 - **Waitlist privacy:** owner-provided notice at `/waitlist-privacy`, linked from the form and footer. Its text is implemented but does not constitute formal legal approval.
 - **SEO/analytics:** metadata, canonical, OG/Twitter image, favicons, JSON-LD, robots, sitemap, preview noindex and Vercel Analytics.
+- **Learn foundation (Phase 1):** validated MDX content pipeline, published-only registry, static routes, automatic TOC and reading time, article structured data, sitemap/RSS support and public-exposure guards. Learn remains disabled and unlinked; see `docs/LEARN.md`.
 - **QA:** responsive screenshots, interactive state checks and Lighthouse runs recorded in `docs/QA.md`.
 
 ## Owner-controlled launch gates
@@ -22,6 +23,7 @@ Status: **implementation complete on `development`; production release owner-gat
 - [ ] Vercel plan eligibility for public commercial use.
 - [ ] Neon production configuration and preview database isolation verified.
 - [ ] Keep indexing owner-gated; do not change the existing waitlist setting without the owner's decision on the privacy requirements.
+- [ ] Learn public release: approve the entry point and design, complete editorial/factual/risk review of initial articles, then enable `LEARN_RELEASE_READY` in an owner-approved PR.
 - [ ] Owner review and merge of `development` into `main`.
 - [ ] Public launch announcement and email-sending provider (separate future scope).
 
