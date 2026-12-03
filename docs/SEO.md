@@ -13,7 +13,10 @@ Status: **implemented; production indexing remains owner-gated.**
 Implemented:
 - Investing-first title and the matching hero description: “Discover tokenized stocks, ETFs, and investment opportunities from around the world. DeBro brings investing, portfolio management, and greater freedom over your assets together in one intuitive platform.”
 - Canonical URL, Open Graph and Twitter/X summary-large-image cards.
-- Generated 1200×630 branded OG image using the official logo geometry, investing-first headline and global-opportunities tagline.
+- Distinct 1200×630 branded social cards, each using the official logo geometry:
+  - `/branding/og-home-v2.png` for `/` (institutional card with the investing-first headline and global-opportunities tagline).
+  - `/branding/og-learn-v2.png` for `/learn` and `/learn/editorial-policy` (Learn card with “Understand what you invest in”).
+- The previous `/branding/og-image.png` is kept for backward compatibility with previously shared links. Learn article pages keep their own article-specific `/learn/og/<slug>.png` images.
 - Favicon from the official navy icon and a 180×180 apple icon.
 - `lang="en"`, responsive viewport, theme color and semantic heading hierarchy.
 - JSON-LD `Organization` and `WebSite` with only name, URL, logo, language and description. No address, social profiles, ratings or offers.
@@ -22,7 +25,7 @@ Implemented:
 ## Learn metadata and discovery
 The Phase 1 Learn foundation extends the existing SEO builders; it does not introduce a parallel metadata system.
 - Learn routes are not publicly linked or enabled in Phase 1. When disabled, every Learn route returns `404`, Learn metadata is non-indexable and no Learn URL appears in the sitemap.
-- `/learn`, `/learn/editorial-policy` and `/learn/<slug>` use dedicated titles, descriptions, canonical paths and Open Graph/Twitter fields. Article metadata adds publication/update times and overrides homepage sharing fields.
+- `/learn`, `/learn/editorial-policy` and `/learn/<slug>` use dedicated titles, descriptions, canonical paths and Open Graph/Twitter fields. The Learn index and editorial policy share `/branding/og-learn-v2.png`; article metadata adds publication/update times and overrides homepage sharing fields with article-specific images.
 - Structured data adds `Article` and `BreadcrumbList` to the existing `Organization` + `WebSite` graph.
 - Learn routes and published article URLs enter `sitemap.xml` only when Learn is enabled **and** `isIndexable()` is true. Drafts and the RSS feed are never listed.
 - `/learn/rss.xml` is served only when Learn is enabled **and** the site is indexable. It contains published articles only, escapes XML values and includes publication dates.

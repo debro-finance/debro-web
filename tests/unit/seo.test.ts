@@ -68,6 +68,22 @@ describe("metadata", () => {
     expect(metadata.robots).toMatchObject({ index: true, follow: true });
   });
 
+  it("uses the institutional social card for Open Graph and Twitter", () => {
+    const metadata = buildMetadata();
+
+    expect(metadata.openGraph?.images).toMatchObject([
+      {
+        url: "/branding/og-home-v2.png",
+        width: 1200,
+        height: 630,
+      },
+    ]);
+    expect(metadata.twitter).toMatchObject({
+      card: "summary_large_image",
+      images: ["/branding/og-home-v2.png"],
+    });
+  });
+
   it("uses investing-first copy without Web3 framing", () => {
     const metadata = buildMetadata();
     const shareCopy = JSON.stringify({
