@@ -134,15 +134,25 @@ function sortPublished<T extends { publishedAt: string; slug: string }>(items: T
     if (left.publishedAt !== right.publishedAt) {
       return left.publishedAt < right.publishedAt ? 1 : -1;
     }
+
+    // Initial-collection articles sort first in their approved reading order.
+    // Every other same-date article follows, sorted by slug ascending. Both
+    // branches are keyed independently of the pair being compared, so the
+    // ordering stays transitive no matter which two articles are compared.
     const leftRank = INITIAL_COLLECTION_RANK.get(left.slug);
     const rightRank = INITIAL_COLLECTION_RANK.get(right.slug);
-    if (
-      leftRank !== undefined &&
-      rightRank !== undefined &&
-      leftRank !== rightRank
-    ) {
-      return leftRank - rightRank;
+    if (leftRank !== undefined || rightRank !== undefined) {
+      if (leftRank === undefined) {
+        return 1;
+      }
+      if (rightRank === undefined) {
+        return -1;
+      }
+      if (leftRank !== rightRank) {
+        return leftRank - rightRank;
+      }
     }
+
     if (left.slug !== right.slug) {
       return left.slug < right.slug ? -1 : 1;
     }

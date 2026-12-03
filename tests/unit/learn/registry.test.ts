@@ -129,6 +129,44 @@ describe("Learn article registry", () => {
     ]);
   });
 
+  it("orders initial and unrelated same-date articles with a consistent total order", () => {
+    const sameDate = "2026-12-01";
+    const collection = [
+      "do-tokenized-stocks-pay-dividends",
+      "what-are-tokenized-stocks",
+      "zzz-unrelated",
+      "tokenized-stocks-vs-traditional-stocks",
+      "mmm-unrelated",
+      "aaa-unrelated",
+    ];
+    const expected = [
+      "what-are-tokenized-stocks",
+      "tokenized-stocks-vs-traditional-stocks",
+      "do-tokenized-stocks-pay-dividends",
+      "aaa-unrelated",
+      "mmm-unrelated",
+      "zzz-unrelated",
+    ];
+
+    for (const slug of collection) {
+      fixture.writeArticle({ metadata: published(slug, sameDate) });
+    }
+    const forward = registry().getPublishedArticles().map((article) => article.slug);
+
+    // Rewrite the same set in the opposite order; directory discovery is
+    // sorted, so the registry must produce the identical total ordering.
+    for (const slug of [...collection].reverse()) {
+      fixture.writeArticle({ metadata: published(slug, sameDate) });
+    }
+    const reversed = registry().getPublishedArticles().map((article) => article.slug);
+
+    expect(forward).toEqual(expected);
+    expect(reversed).toEqual(expected);
+    expect(registry().getLatestPublishedArticle()?.slug).toBe(
+      "what-are-tokenized-stocks",
+    );
+  });
+
   it("still features a genuinely newer article over the initial collection", () => {
     fixture.writeArticle({
       metadata: published("what-are-tokenized-stocks", "2026-12-01"),
