@@ -3,32 +3,38 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
+const LEARN_PREFIX = "/learn";
+
+function resetScroll() {
+  window.scrollTo(0, 0);
+}
+
 /**
- * The Learn index is a long list. Returning to it from an article should show
- * the top of the page rather than the list position that was left behind, so
- * disable browser scroll restoration while this page owns the history entry
- * and reset the scroll position whenever the index becomes active.
+ * Learn pages are long, so browsers and the router may restore a previous
+ * scroll offset when navigating between them (for example opening an article
+ * from the bottom of the index). Keep browser restoration disabled while the
+ * user stays inside Learn and start every Learn route at the top. In-page
+ * anchor links do not change the pathname, so the table of contents keeps
+ * working.
  */
-export function LearnIndexScrollReset() {
+export function LearnScrollReset() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (typeof window === "undefined") {
-      return;
-    }
-
     const previous = window.history.scrollRestoration;
     window.history.scrollRestoration = "manual";
+    resetScroll();
+    const frame = window.requestAnimationFrame(resetScroll);
 
     return () => {
-      window.history.scrollRestoration = previous;
+      window.cancelAnimationFrame(frame);
+      // Navigating between Learn routes keeps restoration disabled so the
+      // browser does not jump back to an old offset. Leaving Learn restores
+      // the default behavior for the rest of the site.
+      if (!window.location.pathname.startsWith(LEARN_PREFIX)) {
+        window.history.scrollRestoration = previous;
+      }
     };
-  }, []);
-
-  useEffect(() => {
-    if (pathname === "/learn") {
-      window.scrollTo(0, 0);
-    }
   }, [pathname]);
 
   return null;

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { LearnArticleCard } from "@/components/learn/article-card";
 import { LearnShell } from "@/components/learn/learn-shell";
 import { LearnWaitlistCta } from "@/components/learn/learn-cta";
-import { LearnIndexScrollReset } from "@/components/learn/scroll-reset";
 import { Container } from "@/components/ui/container";
 import {
   getLatestPublishedArticle,
@@ -32,7 +31,6 @@ export default function LearnIndexPage() {
 
   return (
     <LearnShell>
-      <LearnIndexScrollReset />
       <Container className="pt-12 pb-10 sm:pt-20 sm:pb-16">
         <header className="max-w-[600px]">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-navy">

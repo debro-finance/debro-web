@@ -3,7 +3,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 
-import { LearnIndexScrollReset } from "@/components/learn/scroll-reset";
+import { LearnScrollReset } from "@/components/learn/scroll-reset";
 
 const pathname = vi.hoisted(() => ({ current: "/learn" }));
 
@@ -25,16 +25,16 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("Learn index scroll reset", () => {
-  it("disables browser scroll restoration and returns to the top of the index", () => {
-    render(<LearnIndexScrollReset />);
+describe("Learn scroll reset", () => {
+  it("disables browser scroll restoration while Learn is mounted", () => {
+    render(<LearnScrollReset />);
 
     expect(window.history.scrollRestoration).toBe("manual");
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 
-  it("restores the previous scroll restoration setting when unmounted", () => {
-    const { unmount } = render(<LearnIndexScrollReset />);
+  it("restores the previous scroll restoration setting when leaving Learn", () => {
+    const { unmount } = render(<LearnScrollReset />);
     expect(window.history.scrollRestoration).toBe("manual");
 
     unmount();
@@ -42,16 +42,24 @@ describe("Learn index scroll reset", () => {
     expect(window.history.scrollRestoration).toBe("auto");
   });
 
-  it("resets to the top again when returning from an article", () => {
-    const { rerender } = render(<LearnIndexScrollReset />);
+  it("starts an article at the top when it is opened from the index", () => {
+    const { rerender } = render(<LearnScrollReset />);
     scrollTo.mockClear();
-    pathname.current = "/learn/what-are-tokenized-stocks";
 
-    rerender(<LearnIndexScrollReset />);
-    expect(scrollTo).not.toHaveBeenCalled();
+    pathname.current = "/learn/do-tokenized-stocks-pay-dividends";
+    rerender(<LearnScrollReset />);
+
+    expect(scrollTo).toHaveBeenCalledWith(0, 0);
+  });
+
+  it("returns to the top of the index when coming back from an article", () => {
+    pathname.current = "/learn/what-are-tokenized-stocks";
+    const { rerender } = render(<LearnScrollReset />);
+    scrollTo.mockClear();
 
     pathname.current = "/learn";
-    rerender(<LearnIndexScrollReset />);
+    rerender(<LearnScrollReset />);
+
     expect(scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });
