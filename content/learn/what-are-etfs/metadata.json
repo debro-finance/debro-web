@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "slug": "what-are-etfs",
+  "title": "What Are ETFs? A Beginner’s Guide to Exchange-Traded Funds",
+  "description": "Learn what exchange-traded funds (ETFs) are, how they work, what investors own, and the costs and risks involved.",
+  "category": "Investing",
+  "type": "Explainer",
+  "level": "Beginner",
+  "author": "DeBro Editorial",
+  "status": "published",
+  "publishedAt": "2026-12-07",
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/what-are-etfs.webp",
+    "alt": "A group of distinct geometric asset tiles arranged inside a single silver portfolio frame on a navy technical grid."
+  },
+  "ogImage": "/learn/og/what-are-etfs.png",
+  "relatedArticles": [
+    "tokenized-stocks-vs-traditional-stocks",
+    "what-are-tokenized-stocks"
+  ],
+  "sources": [
+    {
+      "id": "etf-basics",
+      "title": "Updated Investor Bulletin: Exchange-Traded Funds (ETFs)",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "etf-characteristics",
+      "title": "Characteristics of Mutual Funds and Exchange-Traded Funds (ETFs) – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/characteristics-mutual-funds-exchange-traded-funds",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "etf-fees",
+      "title": "Mutual Fund and ETF Fees and Expenses – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/mutual-fund-and-etf-fees-and-expenses-investor-bulletin",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "fund-distributions",
+      "title": "Fund Distributions – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/fund-distributions-investor-bulletin",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "finra-funds",
+      "title": "ETFs vs. Mutual Funds: Similarities and Differences",
+      "publisher": "FINRA",
+      "url": "https://syndication.finra.org/content/etfs-vs-mutual-funds-similarities-and-differences",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "etn-structure",
+      "title": "Investor Bulletin: Exchange Traded Notes (ETNs)",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-50",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "leveraged-etfs",
+      "title": "Updated Investor Bulletin: Leveraged and Inverse ETFs",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-alerts/sec",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "holding-securities",
+      "title": "Investor Bulletin: Holding Your Securities",
+      "publisher": "U.S. SEC and FINRA",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-97",
+      "accessedAt": "2026-12-07"
+    },
+    {
+      "id": "etf-overview",
+      "title": "Exchange-Traded Funds (ETFs)",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/investment-products/mutual-funds-and-exchange-traded-2",
+      "accessedAt": "2026-12-07"
+    }
+  ]
+}
