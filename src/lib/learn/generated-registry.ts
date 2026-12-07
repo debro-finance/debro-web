@@ -10,5 +10,6 @@ type GeneratedMdxModule = {
 export const generatedArticleLoaders: Record<string, () => Promise<GeneratedMdxModule>> = {
   "do-tokenized-stocks-pay-dividends": () => import("../../../content/learn/do-tokenized-stocks-pay-dividends/article.mdx"),
   "tokenized-stocks-vs-traditional-stocks": () => import("../../../content/learn/tokenized-stocks-vs-traditional-stocks/article.mdx"),
+  "what-are-etfs": () => import("../../../content/learn/what-are-etfs/article.mdx"),
   "what-are-tokenized-stocks": () => import("../../../content/learn/what-are-tokenized-stocks/article.mdx"),
 };
