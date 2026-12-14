@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="510" viewBox="0 0 360 510" role="img" aria-labelledby="title desc">
+  <title id="title">Hypothetical market quote</title>
+  <desc id="desc">Best bid $99.90, midpoint $100.00, best ask $100.10. The full bid-ask spread is $0.20.</desc>
+  <rect width="360" height="510" rx="16" fill="#F0F0F2"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#141B3D">
+    <text x="180" y="34" text-anchor="middle" font-size="18" font-weight="600">Hypothetical example</text>
+    <rect x="12" y="52" width="336" height="82" rx="12" fill="#FFFFFF" stroke="#C6C9D1"/>
+    <text x="28" y="86" font-size="22" font-weight="600">Best bid</text>
+    <text x="332" y="110" text-anchor="end" font-size="30" font-weight="700">$99.90</text>
+    <path d="M180 136V160" stroke="#767981" stroke-width="2"/>
+    <rect x="12" y="162" width="336" height="82" rx="12" fill="#FFFFFF" stroke="#C6C9D1"/>
+    <text x="28" y="196" font-size="22" font-weight="600">Midpoint</text>
+    <text x="332" y="220" text-anchor="end" font-size="30" font-weight="700">$100.00</text>
+    <path d="M180 246V270" stroke="#767981" stroke-width="2"/>
+    <rect x="12" y="272" width="336" height="82" rx="12" fill="#FFFFFF" stroke="#C6C9D1"/>
+    <text x="28" y="306" font-size="22" font-weight="600">Best ask</text>
+    <text x="332" y="330" text-anchor="end" font-size="30" font-weight="700">$100.10</text>
+    <path d="M180 356V380" stroke="#767981" stroke-width="2"/>
+    <rect x="12" y="382" width="336" height="104" rx="12" fill="#141B3D"/>
+    <text x="28" y="420" font-size="22" font-weight="600" fill="#FFFFFF">Full spread</text>
+    <text x="332" y="461" text-anchor="end" font-size="30" font-weight="700" fill="#FFFFFF">$0.20</text>
+  </g>
+</svg>
