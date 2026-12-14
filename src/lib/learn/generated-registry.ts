@@ -12,4 +12,5 @@ export const generatedArticleLoaders: Record<string, () => Promise<GeneratedMdxM
   "tokenized-stocks-vs-traditional-stocks": () => import("../../../content/learn/tokenized-stocks-vs-traditional-stocks/article.mdx"),
   "what-are-etfs": () => import("../../../content/learn/what-are-etfs/article.mdx"),
   "what-are-tokenized-stocks": () => import("../../../content/learn/what-are-tokenized-stocks/article.mdx"),
+  "what-is-a-bid-ask-spread": () => import("../../../content/learn/what-is-a-bid-ask-spread/article.mdx"),
 };
