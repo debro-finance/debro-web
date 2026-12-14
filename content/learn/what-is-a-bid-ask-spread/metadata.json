@@ -68,6 +68,20 @@
       "publisher": "Staff of the U.S. Securities and Exchange Commission",
       "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
       "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "cme-market-depth",
+      "title": "Market by Order (MBO)",
+      "publisher": "CME Group",
+      "url": "https://www.cmegroup.com/articles/faqs/market-by-order-mbo.html",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "cme-liquidity-methodology",
+      "title": "Understanding the CME Liquidity Tool Methodology",
+      "publisher": "CME Group",
+      "url": "https://www.cmegroup.com/education/articles-and-reports/understanding-the-cme-liquidity-tool-methodology",
+      "accessedAt": "2026-12-14"
     }
   ]
 }

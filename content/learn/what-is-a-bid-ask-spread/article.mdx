@@ -22,7 +22,7 @@ Consider a hypothetical market:
 | Midpoint | $100.00 |
 | Spread | $0.20 |
 
-<Figure src="/learn/diagrams/bid-ask-spread-example.svg" alt="A hypothetical best bid of $99.90 and best ask of $100.10, separated by a $0.20 spread around a $100 midpoint." width="1200" height="812" caption="The bid-ask spread is the difference between the best quoted buying and selling prices. Hypothetical example." />
+<Figure src="/learn/diagrams/bid-ask-spread-example.svg" alt="A hypothetical best bid of $99.90 and best ask of $100.10, separated by a $0.20 spread around a $100 midpoint." width="360" height="510" caption="The bid-ask spread is the difference between the best quoted buying and selling prices. Hypothetical example." />
 
 An immediate purchase might execute at $100.10 and an immediate sale at $99.90, assuming sufficient quantity at those prices and unchanged quotes. The midpoint is a useful reference, not necessarily a price at which a trade is available.
 
@@ -42,7 +42,7 @@ This percentage provides a way to compare quotes for assets with different unit 
 
 Liquidity describes how readily an investment can be traded at a reasonable market price. In less liquid markets, buying or selling quickly may require accepting a less favorable price.
 
-A narrow spread can indicate good liquidity, but does not reveal the full amount available to trade. Market depth is the quantity available at different price levels. <Citation source="market-liquidity" />
+A narrow spread can indicate good liquidity, but does not reveal the full amount available to trade. <Citation source="market-liquidity" /> In an order-book market, displayed depth refers to the quantity available at different price levels. <Citation source="cme-market-depth" />
 
 Consider two hypothetical markets at the same moment:
 
@@ -69,7 +69,7 @@ Assume an order book, a list of outstanding buy and sell orders, contains these 
 | 5 units | $100.10 |
 | 5 units | $100.30 |
 
-If a purchase of ten units consumes both levels, the buyer pays $500.50 for the first five and $501.50 for the remaining five. The total is $1,002.00, or $100.20 per unit on average, excluding fees.
+If a purchase of ten units consumes both levels, the buyer pays $500.50 for the first five and $501.50 for the remaining five. The total is $1,002.00, or $100.20 per unit on average, excluding fees. <Citation source="cme-liquidity-methodology" />
 
 The average execution price is $0.10 above the initial best ask. This illustrates price impact associated with consuming available liquidity.
 
