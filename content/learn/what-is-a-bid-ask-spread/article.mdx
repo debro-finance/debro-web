@@ -1,0 +1,122 @@
+When you look up the price of a stock or an exchange-traded fund (ETF), you might expect to trade it at the displayed price. But the prices available to buyers and sellers can be different.
+
+The bid-ask spread is the gap between the best quoted buying and selling prices. It helps explain why trading can involve costs even when a brokerage charges no commission.
+
+<KeyTakeaways>
+- The spread measures the difference between the best bid and best ask.
+- A narrow spread can indicate liquidity, but the quantity available at each price also matters.
+- The displayed price, expected execution price, and actual execution price can differ.
+- Spreads, price impact, and explicit fees are distinct aspects of trading costs.
+</KeyTakeaways>
+
+## What are the bid and ask prices?
+
+The best bid is the highest currently quoted purchase price in the market being observed. The best ask, also called the best offer, is the lowest currently quoted selling price. Each quote applies to a particular available quantity. The difference is the quoted spread. <Citation source="bid-ask-price" />
+
+Consider a hypothetical market:
+
+| Quote | Price per unit |
+| --- | ---: |
+| Best bid | $99.90 |
+| Best ask | $100.10 |
+| Midpoint | $100.00 |
+| Spread | $0.20 |
+
+<Figure src="/learn/diagrams/bid-ask-spread-example.svg" alt="A hypothetical best bid of $99.90 and best ask of $100.10, separated by a $0.20 spread around a $100 midpoint." width="1200" height="812" caption="The bid-ask spread is the difference between the best quoted buying and selling prices. Hypothetical example." />
+
+An immediate purchase might execute at $100.10 and an immediate sale at $99.90, assuming sufficient quantity at those prices and unchanged quotes. The midpoint is a useful reference, not necessarily a price at which a trade is available.
+
+## How is the bid-ask spread calculated?
+
+Subtract the best bid from the best ask to calculate the absolute spread. The midpoint is the average of the two prices.
+
+- Absolute spread = ask minus bid.
+- Midpoint = (ask plus bid) divided by 2.
+- Midpoint-relative spread (%) = absolute spread divided by midpoint, multiplied by 100.
+
+In the example, the absolute spread is $0.20 and the midpoint is $100.00. Expressed relative to the midpoint, the spread is 0.20%.
+
+This percentage provides a way to compare quotes for assets with different unit prices. It describes the quoted gap, not a guaranteed transaction cost.
+
+## Why does liquidity matter?
+
+Liquidity describes how readily an investment can be traded at a reasonable market price. In less liquid markets, buying or selling quickly may require accepting a less favorable price.
+
+A narrow spread can indicate good liquidity, but does not reveal the full amount available to trade. Market depth is the quantity available at different price levels. <Citation source="market-liquidity" />
+
+Consider two hypothetical markets at the same moment:
+
+| Quote | Market A | Market B |
+| --- | ---: | ---: |
+| Best bid | $99.95 | $99.00 |
+| Best ask | $100.05 | $101.00 |
+| Midpoint | $100.00 | $100.00 |
+| Spread | $0.10 | $2.00 |
+| Midpoint-relative spread | 0.10% | 2.00% |
+
+Market A has a narrower quoted spread, but this alone does not establish which market can accommodate a larger order at a favorable average execution price.
+
+## Why might your execution price differ from the quote?
+
+A last-traded price describes a transaction that already happened. A quote describes currently available trading interest. Neither guarantees the price of a future trade. Quotes can change before an order executes, and larger orders can be filled at multiple prices. <Citation source="order-types-bulletin" />
+
+### A simplified market-depth example
+
+Assume an order book, a list of outstanding buy and sell orders, contains these hypothetical offers:
+
+| Available quantity | Ask per unit |
+| ---: | ---: |
+| 5 units | $100.10 |
+| 5 units | $100.30 |
+
+If a purchase of ten units consumes both levels, the buyer pays $500.50 for the first five and $501.50 for the remaining five. The total is $1,002.00, or $100.20 per unit on average, excluding fees.
+
+The average execution price is $0.10 above the initial best ask. This illustrates price impact associated with consuming available liquidity.
+
+Slippage is often used to describe the difference between an expected price and the actual execution price. Definitions and reference prices vary by trading venue. For example, a quote that already accounts for order size may include anticipated price impact; a subsequent price change before execution is a separate source of difference. <Citation source="amm-swaps" />
+
+## Market orders and limit orders
+
+Conventional securities markets commonly support market and limit orders.
+
+| Feature | Market order | Limit order |
+| --- | --- | --- |
+| Main objective | Prompt execution | Price control |
+| Price condition | No preset execution price | Limit price or better |
+| Main uncertainty | Actual price and available liquidity | Whether the order fills |
+
+A market order seeks to trade against available liquidity. A buy limit order sets the highest acceptable purchase price, while a sell limit order sets the lowest acceptable sale price.
+
+A limit order may execute only partially or not at all. Available order types, timing and execution rules depend on the broker and venue. Market orders do not eliminate execution risk, particularly during trading interruptions or when liquidity is limited. <Citation source="types-of-orders" /> <Citation source="order-types-bulletin" />
+
+## Is the spread the same as a trading fee?
+
+No. The spread is a difference between quotes; a commission or other trading fee is an explicit charge.
+
+Using the first hypothetical quote, a purchase of ten units at $100.10 costs $1,001.00. Relative to the original midpoint, the purchase costs $1.00 more. An immediate sale of those ten units at $99.90 would return $999.00, creating a $2.00 round-trip difference.
+
+These calculations assume both quotes remain unchanged, each transaction fills entirely at the displayed price, and no additional fees apply. Actual outcomes can differ, including when orders receive price improvement.
+
+The spread is therefore a potential implicit trading cost, separate from commissions and other charges. <Citation source="etf-basics" />
+
+## How does this apply to ETFs and tokenized assets?
+
+ETFs have bid and ask quotes. Their market price can also differ from the fund's net asset value (NAV). A premium or discount relative to NAV is a separate concept from the bid-ask spread. <Citation source="etf-basics" />
+
+Our guide to [exchange-traded funds](/learn/what-are-etfs) explains that relationship in more detail.
+
+For tokenized assets, the trading mechanism matters. An order-book venue matches buying and selling interest, while a pool-based automated market maker (AMM) can calculate exchange rates from its pricing rules and available liquidity. Its quotes depend on trade size, and fees and changing market conditions may also affect the outcome. A pool's reference price is not equivalent to a guaranteed execution price. <Citation source="amm-swaps" />
+
+The legal instrument is a separate consideration. A token linked to a stock may provide economic exposure without direct ownership of the referenced shares. A trading quote alone cannot establish custody arrangements, contractual redemption rights or the amount recoverable from an issuer. <Citation source="tokenized-securities" />
+
+See [What Are Tokenized Stocks?](/learn/what-are-tokenized-stocks) for an introduction to those distinctions.
+
+## What are the limitations of a quoted spread?
+
+A quote reflects conditions at a particular time. It does not guarantee future liquidity, execution, or positive returns. Prices can move and available quantity may change.
+
+Depending on the product and venue, tokenized instruments may involve issuer, custody, smart-contract and infrastructure risks. Legal rights, eligibility and tax treatment can vary by product and jurisdiction. A narrow spread does not remove these risks.
+
+Understanding the spread helps explain one component of trading costs. It does not establish an investment's overall risk, value, or suitability.
+
+This article is educational and does not constitute investment, legal, or tax advice.

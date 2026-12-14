@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "slug": "what-is-a-bid-ask-spread",
+  "title": "What Is a Bid-Ask Spread? Understanding Trading Costs and Liquidity",
+  "description": "Learn what the bid-ask spread means, how liquidity affects execution prices, and why trading costs can exist even without commissions.",
+  "category": "Financial Markets",
+  "type": "Explainer",
+  "level": "Beginner",
+  "author": "DeBro Editorial",
+  "status": "draft",
+  "publishedAt": null,
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/what-is-a-bid-ask-spread.webp",
+    "alt": "Two opposing groups of geometric market tiles separated by a narrow gap on a navy technical grid."
+  },
+  "ogImage": "/learn/og/what-is-a-bid-ask-spread.png",
+  "relatedArticles": [
+    "what-are-etfs",
+    "what-are-tokenized-stocks"
+  ],
+  "sources": [
+    {
+      "id": "bid-ask-price",
+      "title": "Bid Price/Ask Price",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "order-types-bulletin",
+      "title": "Understanding Order Types – Investor Bulletin",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-14",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "types-of-orders",
+      "title": "Types of Orders",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "market-liquidity",
+      "title": "Understanding Market Liquidity and Your Investments",
+      "publisher": "FINRA",
+      "url": "https://syndication.finra.org/content/understanding-market-liquidity-and-your-investments",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "etf-basics",
+      "title": "Updated Investor Bulletin: Exchange-Traded Funds (ETFs)",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "amm-swaps",
+      "title": "Understanding Swaps on Uniswap",
+      "publisher": "Uniswap Developers",
+      "url": "https://developers.uniswap.org/docs/get-started/concepts/traders/swaps",
+      "accessedAt": "2026-12-14"
+    },
+    {
+      "id": "tokenized-securities",
+      "title": "Statement on Tokenized Securities",
+      "publisher": "Staff of the U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+      "accessedAt": "2026-12-14"
+    }
+  ]
+}
