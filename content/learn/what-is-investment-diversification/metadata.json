@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "slug": "what-is-investment-diversification",
+  "title": "What Is Investment Diversification? Understanding Portfolio Risk",
+  "description": "Learn what investment diversification means, how overlapping holdings can create concentration risk, and why spreading exposure does not eliminate losses.",
+  "category": "Investing",
+  "type": "Explainer",
+  "level": "Beginner",
+  "author": "DeBro Editorial",
+  "status": "draft",
+  "publishedAt": null,
+  "updatedAt": null,
+  "coverImage": {
+    "src": "/learn/covers/what-is-investment-diversification.webp",
+    "alt": "Separate groups of geometric blocks arranged on a navy grid, illustrating exposure distributed across different investments."
+  },
+  "ogImage": "/learn/og/what-is-investment-diversification.png",
+  "relatedArticles": [
+    "what-are-etfs",
+    "tokenized-stocks-vs-traditional-stocks",
+    "what-is-a-bid-ask-spread"
+  ],
+  "sources": [
+    {
+      "id": "asset-allocation",
+      "title": "Asset Allocation and Diversification",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/getting-started/asset-allocation",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "concentration-risk",
+      "title": "Concentrate on Concentration Risk",
+      "publisher": "FINRA",
+      "url": "https://www.finra.org/investors/insights/concentration-risk",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "rebalancing-guide",
+      "title": "Beginners’ Guide to Asset Allocation, Diversification, and Rebalancing",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/additional-resources/general-resources/publications-research/info-sheets/beginners-guide-asset",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "etf-basics",
+      "title": "Updated Investor Bulletin: Exchange-Traded Funds (ETFs)",
+      "publisher": "Investor.gov (U.S. SEC)",
+      "url": "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-24",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "id": "tokenized-securities",
+      "title": "Statement on Tokenized Securities",
+      "publisher": "Staff of the U.S. Securities and Exchange Commission",
+      "url": "https://www.sec.gov/newsroom/speeches-statements/corp-fin-statement-tokenized-securities-012826-statement-tokenized-securities",
+      "accessedAt": "2026-12-21"
+    }
+  ]
+}
